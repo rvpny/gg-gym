@@ -1,0 +1,152 @@
+/* ==========================================================================
+   GUNTUR GENI GYM - RESPONSIVE STYLES
+   Breakpoints: 1024px (Laptop/Tablet Landscape), 768px (Tablet), 480px (Mobile)
+   ========================================================================== */
+
+/* Laptop & Tablet Landscape (Max 1024px) */
+@media screen and (max-width: 1024px) {
+  :root {
+    --section-padding-y: 80px;
+  }
+
+  .hero-title {
+    font-size: 3.25rem;
+  }
+
+  .about-grid, .contact-grid {
+    gap: 40px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .pricing-card.popular {
+    transform: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+/* Tablet Portrait (Max 768px) */
+@media screen and (max-width: 768px) {
+  :root {
+    --section-padding-y: 60px;
+    --header-height: 70px;
+  }
+
+  /* Responsive Mobile Menu Drawer */
+  .hamburger {
+    display: block;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--bg-surface-elevated);
+    border-left: 1px solid var(--border-active);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px;
+    gap: 24px;
+    transition: var(--transition-smooth);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+  }
+
+  /* Hero Section Mobile */
+  .hero-bg-overlay {
+    width: 100%;
+    opacity: 0.2;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 50%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 50%);
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  /* About Grid Mobile */
+  .about-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image-wrapper img {
+    height: 340px;
+  }
+
+  .about-badge-floating {
+    bottom: 16px;
+    right: 16px;
+    padding: 12px 18px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .program-grid, .trainer-grid, .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Small (Max 480px) */
+@media screen and (max-width: 480px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .modal-container {
+    padding: 24px 20px;
+  }
+}
