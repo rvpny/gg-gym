@@ -1,156 +1,44 @@
 /* ==========================================================================
-   GUNTUR GENI GYM - GLOBAL & BASE STYLES
+   GUNTUR GENI GYM - GLOBAL & BASE STYLES (Tactical Redesign)
    ========================================================================== */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  overflow-x: hidden;
-}
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
   color: var(--text-main);
   line-height: 1.6;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Typography Base */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--text-main);
-  letter-spacing: -0.02em;
-}
-
-p {
-  color: var(--text-muted);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition-fast);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-ul, ol {
-  list-style: none;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: inherit;
-  outline: none;
-  border: none;
-}
-
-/* Utility Containers */
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.section {
-  padding: var(--section-padding-y) 0;
-  position: relative;
-}
-
-/* Section Header Component */
-.section-header {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 60px auto;
-}
-
-.section-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  background: rgba(255, 61, 0, 0.1);
-  border: 1px solid var(--border-active);
-  border-radius: var(--radius-full);
-  color: var(--primary-500);
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 16px;
+  letter-spacing: -0.01em;
 }
 
-.section-badge svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
+.fw-black { font-weight: 900; }
+
+/* Tactical Accent Utilities */
+.text-tactical-red { color: var(--primary-500); }
+.text-tactical-yellow { color: var(--secondary-500); }
+
+/* Section Spacing */
+section {
+  padding: var(--section-padding-y) 0;
 }
 
-.section-title {
-  font-size: 2.75rem;
-  margin-bottom: 16px;
+/* Custom Scrollbar for Tactical Feel */
+::-webkit-scrollbar {
+  width: 8px;
 }
-
-.section-title .text-gradient {
-  background: var(--gradient-flame);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
 }
-
-.section-description {
-  font-size: 1.125rem;
-  color: var(--text-muted);
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-sm);
 }
-
-/* Text Accent Utilities */
-.text-flame {
-  color: var(--primary-500);
-}
-
-.text-gold {
-  color: var(--secondary-500);
-}
-
-/* Glass Card Base */
-.glass-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  transition: var(--transition-smooth);
-}
-
-.glass-card:hover {
-  border-color: rgba(255, 61, 0, 0.3);
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
-}
-
-/* Scroll Animation Helper */
-.fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.fade-up.visible {
-  opacity: 1;
-  transform: translateY(0);
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-500);
 }
