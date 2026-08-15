@@ -1,64 +1,45 @@
 /**
- * Guntur Geni Gym - Navigation Module
- * Handles Navbar scroll effects, hamburger menu drawer, smooth scrolling, and scrollspy.
+ * Guntur Geni Gym — Navigation Module (Bootstrap 5 Compatible)
+ * Handles scrollspy active-link highlighting for Bootstrap navbar.
+ * Note: Hamburger toggle is handled natively by Bootstrap collapse.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const navbar = document.querySelector('.navbar');
-  const hamburger = document.querySelector('.hamburger');
-  const navMenu = document.querySelector('.nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('#navbarNav .nav-link');
 
-  // 1. Sticky Navbar on Scroll
-  const handleNavbarScroll = () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  };
-
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  handleNavbarScroll();
-
-  // 2. Mobile Menu Hamburger Toggle
-  if (hamburger && navMenu) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navMenu.classList.toggle('active');
-      document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-    });
-
-    // Close menu when clicking link
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-        document.body.style.overflow = '';
-      });
-    });
-  }
-
-  // 3. Scrollspy: Highlight Active Nav Link based on visible section
+  // ── Scrollspy: Highlight active nav link based on visible section ──────
   const handleScrollspy = () => {
     const scrollY = window.pageYOffset;
 
-    sections.forEach(current => {
-      const sectionHeight = current.offsetHeight;
-      const sectionTop = current.offsetTop - 120;
-      const sectionId = current.getAttribute('id');
-      const targetLink = document.querySelector(`.nav-menu a[href*="#${sectionId}"]`);
+    sections.forEach(section => {
+      const sectionTop    = section.offsetTop - 100;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      const sectionId     = section.getAttribute('id');
 
-      if (targetLink) {
-        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-          targetLink.classList.add('active');
-        } else {
-          targetLink.classList.remove('active');
-        }
+      if (scrollY >= sectionTop && scrollY < sectionBottom) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${sectionId}`) {
+            link.classList.add('active');
+          }
+        });
       }
     });
   };
 
   window.addEventListener('scroll', handleScrollspy, { passive: true });
+  handleScrollspy(); // Run on load
+
+  // ── Close mobile navbar when a nav link is clicked ────────────────────
+  const navCollapse    = document.getElementById('navbarNav');
+  const bsNavCollapse  = navCollapse ? bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false }) : null;
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (navCollapse && navCollapse.classList.contains('show')) {
+        bsNavCollapse.hide();
+      }
+    });
+  });
 });

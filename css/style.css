@@ -1,44 +1,134 @@
 /* ==========================================================================
-   GUNTUR GENI GYM - GLOBAL & BASE STYLES (Tactical Redesign)
+   GUNTUR GENI GYM - GLOBAL & BASE STYLES
+   Theme: Modern Military / Tactical Gym
    ========================================================================== */
+
+/* ── Google Fonts (Barlow Condensed loaded in HTML) ─────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
+/* ── Headings ────────────────────────────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--text-main);
 }
 
-.fw-black { font-weight: 900; }
+/* ── Font Weight Utility ─────────────────────────────────────────────────── */
+.fw-black  { font-weight: 900 !important; }
+.fw-heavy  { font-weight: 800 !important; }
 
-/* Tactical Accent Utilities */
-.text-tactical-red { color: var(--primary-500); }
-.text-tactical-yellow { color: var(--secondary-500); }
+/* ── Tactical Color Utilities ────────────────────────────────────────────── */
+.text-flame          { color: var(--primary-500) !important; }
+.text-tactical-red   { color: var(--primary-500) !important; }
+.text-gold           { color: var(--secondary-500) !important; }
+.text-tactical-amber { color: var(--secondary-500) !important; }
+.text-dim            { color: var(--text-dim) !important; }
+.text-muted-custom   { color: var(--text-muted) !important; }
 
-/* Section Spacing */
+/* ── Section Spacing ─────────────────────────────────────────────────────── */
 section {
   padding: var(--section-padding-y) 0;
 }
 
-/* Custom Scrollbar for Tactical Feel */
+/* ── Section Title Pattern ───────────────────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-500);
+  margin-bottom: 14px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--primary-500);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ── Scroll Reveal Animation ─────────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.56s ease, transform 0.56s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--bg-surface-elevated);
-  border-radius: var(--radius-sm);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-600);
+}
+
+/* ── Divider Line ────────────────────────────────────────────────────────── */
+.divider-red {
+  width: 48px;
+  height: 3px;
+  background: var(--gradient-red);
+  border-radius: 2px;
+  margin: 0 0 24px 0;
+}
+
+/* ── Selection Color ─────────────────────────────────────────────────────── */
+::selection {
   background: var(--primary-500);
+  color: #fff;
 }

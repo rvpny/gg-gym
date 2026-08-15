@@ -3,114 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Guntur Geni Gym Magelang - Pusat kebugaran modern & fitness center terbaik di Kota Magelang. Fasilitas lengkap, trainer profesional, jam buka 06.30–21.00 WIB.">
-  <meta name="keywords" content="Guntur Geni Gym, Gym Magelang, Fitness Magelang, Personal Trainer Magelang, Pusat Kebugaran Gelangan">
+  <meta name="description" content="Guntur Geni Gym Magelang — Pusat kebugaran taktis & fitness center terbaik di Kota Magelang. Fasilitas premium, trainer profesional, jam buka 06.30–21.00 WIB.">
+  <meta name="keywords" content="Guntur Geni Gym, Gym Magelang, Fitness Magelang, Personal Trainer Magelang, Tactical Fitness Gelangan">
   <meta name="author" content="Guntur Geni Gym">
-  
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Guntur Geni Gym - Bakar Semangatmu di Magelang">
-  <meta property="og:description" content="Gym modern terlengkap di Magelang Tengah. Peralatan impor, personal trainer tersertifikasi & atmosfer latihan energik.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Guntur Geni Gym — Tactical Fitness Magelang">
+  <meta property="og:description" content="Gym paling intens di Magelang Tengah. Fasilitas standar militer, trainer tersertifikasi & atmosfer latihan energik.">
   <meta property="og:type" content="website">
 
   <title>Guntur Geni Gym | Tactical Fitness & Modern Gym Magelang</title>
 
-  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <!-- Google Fonts: Barlow Condensed (Headings) + Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Cascading Style Sheets -->
+  <!-- Custom CSS (cascades on top of Bootstrap) -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/responsive.css">
-  
-  <style>
-    /* Hero section specific enhancement for modern military look */
-    .hero {
-      position: relative;
-      height: 100vh;
-      min-height: 700px;
-      background: url('assets/images/hero_bg.jpg') no-repeat center center;
-      background-size: cover;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to right, rgba(18, 18, 18, 0.95) 0%, rgba(18, 18, 18, 0.4) 100%);
-      z-index: 1;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 800px;
-    }
-    .hero-tag {
-      background: var(--primary-500);
-      color: white;
-      padding: 5px 15px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      display: inline-block;
-      margin-bottom: 20px;
-      font-size: 0.8rem;
-    }
-    .text-flame { color: var(--primary-500) !important; }
-    .text-gold { color: var(--secondary-500) !important; }
-    
-    /* Bootstrap carousel custom styling */
-    .carousel-item {
-      height: 500px;
-    }
-    .carousel-item img {
-      object-fit: cover;
-      height: 100%;
-      width: 100%;
-    }
-    .carousel-caption {
-      background: rgba(0,0,0,0.6);
-      border-left: 4px solid var(--primary-500);
-      padding: 20px;
-      text-align: left;
-      left: 10%;
-      bottom: 10%;
-    }
-  </style>
 </head>
 <body>
 
-  <!-- ==================== 1. NAVBAR ==================== -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: rgba(18, 18, 18, 0.95); border-bottom: 1px solid var(--border-subtle);">
+  <!-- ═══════════════════════════════════════════════════════════════
+       1. NAVBAR
+       ═══════════════════════════════════════════════════════════════ -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top"
+       style="background: rgba(10,10,10,0.82);">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center" href="#home">
-        <div class="logo-icon me-2" style="width: 30px; height: 30px; color: var(--primary-500);">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11 15H6L13 1V9H18L11 23V15Z"/>
-          </svg> 
+      <!-- Brand / Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <div class="logo-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M11 15H6L13 1V9H18L11 23V15Z"/></svg>
         </div>
-        <div class="logo-text fw-bold" style="font-family: var(--font-heading);">GUNTUR<span style="color: var(--primary-500);">GENI</span></div>
+        <span>GUNTUR<span class="text-flame">GENI</span></span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+      <!-- Hamburger -->
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
+
+      <!-- Nav Links -->
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link px-3" href="#home">Beranda</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#about">Tentang</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#programs">Program</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#pricing">Membership</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#gallery">Galeri</a></li>
-          <li class="nav-item ms-lg-3">
-            <a href="#pricing" class="btn btn-primary px-4 fw-bold">Daftar Sekarang</a>
+          <li class="nav-item"><a class="nav-link px-3" href="#location">Lokasi</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <a href="#pricing" class="btn btn-primary px-4 py-2 fw-bold">
+              Daftar Sekarang
+            </a>
           </li>
         </ul>
       </div>
@@ -118,47 +72,149 @@
   </nav>
 
   <main>
-    <!-- ==================== 2. HERO SECTION ==================== -->
+    <!-- ═══════════════════════════════════════════════════════════════
+         2. HERO SECTION
+         ═══════════════════════════════════════════════════════════════ -->
     <section id="home" class="hero">
+      <!-- Background photo layer -->
+      <div class="hero-bg-photo"></div>
+      <!-- Dark gradient overlay -->
+      <div class="hero-overlay"></div>
+      <!-- Red accent stripe at bottom -->
+      <div class="hero-accent-stripe"></div>
+
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-tag">Tactical Fitness Magelang</div>
-          <h1 class="display-3 fw-black mb-3" style="font-family: var(--font-heading); line-height: 1;">
-            GUNTUR GENI GYM:<br>
-            <span class="text-flame">DISIPLIN</span> ADALAH <span class="text-gold">KEKUATAN</span>
+        <div class="hero-content fade-up">
+          <!-- Eyebrow tag -->
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Tactical Fitness — Magelang
+          </div>
+
+          <!-- Main headline -->
+          <h1 class="hero-title">
+            GUNTUR GENI GYM<br>
+            <span class="accent-red">DISIPLIN</span> ADALAH<br>
+            <span class="accent-gold">KEKUATAN</span>
           </h1>
-          <p class="lead mb-5 text-light" style="max-width: 600px;">
-            Tempa fisik dan mentalmu di pusat kebugaran paling intens di Magelang. Fasilitas kelas militer dengan standar profesional untuk hasil maksimal.
+
+          <!-- Subtext -->
+          <p class="hero-subtitle">
+            Tempa fisik dan mentalmu di pusat kebugaran paling intens di Magelang.
+            Fasilitas standar militer — untuk hasil yang tidak bisa ditawar.
           </p>
-          <div class="d-flex gap-3">
-            <a href="#pricing" class="btn btn-primary btn-lg px-5 fw-bold">DAFTAR SEKARANG</a>
-            <a href="#programs" class="btn btn-outline-light btn-lg px-5 fw-bold">LIHAT PROGRAM</a>
+
+          <!-- CTA Buttons -->
+          <div class="hero-cta-group">
+            <a href="#pricing" class="btn btn-primary btn-lg px-5 fw-bold">
+              DAFTAR SEKARANG
+            </a>
+            <a href="#programs" class="btn btn-outline-light btn-lg px-5 fw-bold">
+              LIHAT PROGRAM
+            </a>
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="hero-stats-bar">
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">
+                <span class="counter" data-target="500" data-suffix="+">500+</span>
+              </div>
+              <div class="hero-stat-label">Member Aktif</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">
+                <span class="counter" data-target="5" data-suffix="+">5+</span>
+              </div>
+              <div class="hero-stat-label">Trainer Pro</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">
+                <span class="counter" data-target="8" data-suffix="">8</span>
+              </div>
+              <div class="hero-stat-label">Tahun Beroperasi</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num">06:30</div>
+              <div class="hero-stat-label">Buka Setiap Hari</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. ABOUT GYM ==================== -->
-    <section id="about" class="py-5 bg-dark">
+    <!-- ═══════════════════════════════════════════════════════════════
+         3. ABOUT SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="about" class="about-section py-5">
       <div class="container py-5">
         <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <img src="assets/images/about_gym.jpg" alt="About" class="img-fluid rounded border border-secondary shadow-lg" loading="lazy">
+          <!-- Image Column -->
+          <div class="col-lg-5 fade-up">
+            <div class="about-image-frame">
+              <img src="assets/images/about_gym.jpg"
+                   alt="Interior Guntur Geni Gym Magelang"
+                   loading="lazy">
+              <!-- Floating badge -->
+              <div class="about-float-badge">
+                <div class="about-float-icon">
+                  <svg viewBox="0 0 24 24"><path d="M11 15H6L13 1V9H18L11 23V15Z"/></svg>
+                </div>
+                <div>
+                  <div class="about-float-num">500<span class="text-flame">+</span></div>
+                  <div class="about-float-label">Member Aktif</div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="col-lg-6">
-            <div class="badge bg-danger mb-3">TENTANG KAMI</div>
-            <h2 class="display-5 fw-bold mb-4">PUSAT LATIHAN PALING DISIPLIN</h2>
-            <p class="text-muted mb-4">
-              Guntur Geni Gym bukan sekadar tempat fitness biasa. Kami menerapkan standar disiplin tinggi untuk membantu Anda mencapai target fisik melalui program yang terukur dan fasilitas yang mumpuni.
+
+          <!-- Text Column -->
+          <div class="col-lg-7 fade-up">
+            <div class="section-label">Tentang Kami</div>
+            <h2 class="section-title mb-3">
+              PUSAT LATIHAN<br>PALING DISIPLIN<br>
+              <span class="text-flame">DI MAGELANG</span>
+            </h2>
+            <div class="divider-red"></div>
+            <p class="section-desc mb-4">
+              Guntur Geni Gym bukan sekadar tempat fitness biasa. Kami menerapkan
+              standar disiplin tinggi untuk membantu Anda mencapai target fisik melalui
+              program yang terukur, peralatan premium, dan bimbingan trainer berpengalaman.
             </p>
-            <div class="row g-4">
-              <div class="col-6">
-                <div class="fw-bold text-white mb-2"><svg width="20" height="20" class="text-danger me-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Alat Standar Impor</div>
-                <div class="small text-muted">Peralatan beban berat dan cardio modern.</div>
+            <p class="mb-4" style="font-size:0.95rem; color: var(--text-muted);">
+              Berlokasi di jantung Magelang Tengah, kami telah melayani ratusan member
+              dari berbagai latar belakang — dari pemula hingga atlet kompetitif.
+            </p>
+
+            <!-- Feature Grid -->
+            <div class="feature-grid">
+              <div class="feature-box">
+                <div class="feature-box-icon">
+                  <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 6.29 3.43 4.86 2 3.43 3.43 2 4.86 3.43 6.29 2 7.71 3.43 9.14 2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 17.71 20.57 19.14 22 20.57 20.57 22 19.14 20.57 17.71 22 16.29 20.57z"/></svg>
+                </div>
+                <h4>Alat Standar Impor</h4>
+                <p>Peralatan beban berat dan cardio modern berkualitas tinggi.</p>
               </div>
-              <div class="col-6">
-                <div class="fw-bold text-white mb-2"><svg width="20" height="20" class="text-danger me-2" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg> Coach Berpengalaman</div>
-                <div class="small text-muted">Bimbingan teknis untuk keamanan latihan.</div>
+              <div class="feature-box">
+                <div class="feature-box-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <h4>Coach Berpengalaman</h4>
+                <p>Trainer tersertifikasi untuk bimbingan teknis yang aman.</p>
+              </div>
+              <div class="feature-box">
+                <div class="feature-box-icon">
+                  <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+                </div>
+                <h4>Jam Fleksibel</h4>
+                <p>Buka 06.30–21.00 WIB, Senin sampai Sabtu.</p>
+              </div>
+              <div class="feature-box">
+                <div class="feature-box-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                </div>
+                <h4>Lingkungan Aman</h4>
+                <p>Area bersih, terorganisir, dan kondusif untuk latihan intens.</p>
               </div>
             </div>
           </div>
@@ -166,223 +222,488 @@
       </div>
     </section>
 
-    <!-- ==================== 4. PROGRAMS ==================== -->
-    <section id="programs" class="py-5" style="background: var(--bg-surface);">
+    <!-- ═══════════════════════════════════════════════════════════════
+         4. PROGRAMS SECTION
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="programs" class="programs-section py-5">
       <div class="container py-5">
-        <div class="text-center mb-5">
-          <h2 class="display-4 fw-bold">PROGRAM LATIHAN</h2>
-          <p class="text-muted">Pilih jalur kekuatanmu sendiri.</p>
+        <!-- Header -->
+        <div class="row justify-content-center mb-5 text-center">
+          <div class="col-lg-7 fade-up">
+            <div class="section-label justify-content-center">Program Latihan</div>
+            <h2 class="section-title">PILIH JALUR<br><span class="text-flame">KEKUATANMU</span></h2>
+            <p class="section-desc mx-auto">
+              Tiga program utama yang dirancang untuk target fisik berbeda — semua dipimpin
+              oleh trainer berpengalaman dengan metodologi terukur.
+            </p>
+          </div>
         </div>
+
+        <!-- Program Cards -->
         <div class="row g-4">
-          <!-- Program Card 1 -->
-          <div class="col-md-4">
-            <div class="card h-100 bg-dark text-white border-secondary p-4">
-              <div class="mb-4 text-danger">
-                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 6.29 3.43 4.86 2 3.43 3.43 2 4.86 3.43 6.29 2 7.71 3.43 9.14 2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 17.71 20.57 19.14 22 20.57 20.57 22 19.14 20.57 17.71 22 16.29 20.57z"/></svg>
+          <!-- Card 1: Hypertrophy -->
+          <div class="col-md-4 fade-up">
+            <div class="program-card">
+              <div class="program-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 6.29 3.43 4.86 2 3.43 3.43 2 4.86 3.43 6.29 2 7.71 3.43 9.14 2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 17.71 20.57 19.14 22 20.57 20.57 22 19.14 20.57 17.71 22 16.29 20.57z"/></svg>
               </div>
-              <h3 class="fw-bold mb-3">Hypertrophy</h3>
-              <p class="text-muted">Fokus pada pembentukan massa otot secara simetris dan estetis.</p>
+              <h3>Hypertrophy</h3>
+              <p>Fokus pada pembentukan massa otot secara simetris dan estetis. Menggunakan progressive overload yang terstruktur untuk hasil maksimal.</p>
+              <div class="program-meta-row">
+                <span>3–5× / minggu</span>
+                <span class="program-level">★ Semua Level</span>
+              </div>
             </div>
           </div>
-          <!-- Program Card 2 -->
-          <div class="col-md-4">
-            <div class="card h-100 bg-dark text-white border-secondary p-4">
-              <div class="mb-4 text-danger">
-                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+
+          <!-- Card 2: Fat Loss -->
+          <div class="col-md-4 fade-up">
+            <div class="program-card">
+              <div class="program-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg>
               </div>
-              <h3 class="fw-bold mb-3">Fat Loss</h3>
-              <p class="text-muted">Pembakaran lemak intensif melalui kombinasi cardio dan latihan beban.</p>
+              <h3>Fat Loss</h3>
+              <p>Pembakaran lemak intensif melalui kombinasi cardio HIIT dan latihan beban. Defisit kalori yang terencana untuk hasil yang berkelanjutan.</p>
+              <div class="program-meta-row">
+                <span>4–6× / minggu</span>
+                <span class="program-level">★★ Intermediate</span>
+              </div>
             </div>
           </div>
-          <!-- Program Card 3 -->
-          <div class="col-md-4">
-            <div class="card h-100 bg-dark text-white border-secondary p-4">
-              <div class="mb-4 text-danger">
-                <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg>
+
+          <!-- Card 3: Tactical Strength -->
+          <div class="col-md-4 fade-up">
+            <div class="program-card">
+              <div class="program-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20c5 0 7-3 11-3h2V8h-4z"/></svg>
               </div>
-              <h3 class="fw-bold mb-3">Tactical Strength</h3>
-              <p class="text-muted">Kekuatan fungsional untuk performa fisik tingkat tinggi di dunia nyata.</p>
+              <h3>Tactical Strength</h3>
+              <p>Kekuatan fungsional untuk performa fisik tingkat tinggi. Squat, deadlift, dan compound movement untuk kekuatan dunia nyata.</p>
+              <div class="program-meta-row">
+                <span>3–4× / minggu</span>
+                <span class="program-level">★★★ Advanced</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. GALLERY CAROUSEL ==================== -->
-    <section id="gallery" class="py-5 bg-black">
+    <!-- ═══════════════════════════════════════════════════════════════
+         5. GALLERY / CAROUSEL
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="gallery" class="gallery-section py-5">
       <div class="container py-5">
-        <div class="text-center mb-5">
-          <h2 class="display-4 fw-bold">GALERI FASILITAS</h2>
-          <p class="text-muted">Medan tempur Anda siap digunakan.</p>
+        <!-- Header -->
+        <div class="row justify-content-center mb-5 text-center">
+          <div class="col-lg-6 fade-up">
+            <div class="section-label justify-content-center">Galeri Fasilitas</div>
+            <h2 class="section-title">MEDAN TEMPUR<br><span class="text-flame">ANDA SIAP</span></h2>
+          </div>
         </div>
-        
-        <div id="gymCarousel" class="carousel slide" data-bs-ride="carousel">
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="2"></button>
+
+        <!-- Bootstrap Carousel -->
+        <div class="fade-up">
+          <div id="gymCarousel" class="carousel slide gallery-carousel rounded overflow-hidden shadow-lg"
+               data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+              <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#gymCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- Slides -->
+            <div class="carousel-inner">
+              <div class="carousel-item active" data-bs-interval="4500">
+                <img src="assets/images/facility_1.jpg" class="d-block w-100" alt="Area Beban Bebas">
+                <div class="carousel-caption">
+                  <h5>Area Beban Bebas</h5>
+                  <p>Dumbbell & Barbell lengkap untuk latihan kekuatan optimal.</p>
+                </div>
+              </div>
+              <div class="carousel-item" data-bs-interval="4500">
+                <img src="assets/images/about_gym.jpg" class="d-block w-100" alt="Suasana Latihan">
+                <div class="carousel-caption">
+                  <h5>Atmosfer Intensif</h5>
+                  <p>Lingkungan yang mendukung fokus dan disiplin tinggi.</p>
+                </div>
+              </div>
+              <div class="carousel-item" data-bs-interval="4500">
+                <img src="assets/images/hero_bg.jpg" class="d-block w-100" alt="Interior Gym">
+                <div class="carousel-caption">
+                  <h5>Fasilitas Premium</h5>
+                  <p>Desain industrial yang memacu adrenalin setiap sesi latihan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#gymCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#gymCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
           </div>
-          <div class="carousel-inner rounded shadow">
-            <div class="carousel-item active" data-bs-interval="4000">
-              <img src="assets/images/facility_1.jpg" class="d-block w-100" alt="Alat Gym">
-              <div class="carousel-caption d-none d-md-block">
-                <h5>Area Beban Bebas</h5>
-                <p>Variasi Dumbbell dan Barbell lengkap untuk latihan kekuatan.</p>
-              </div>
-            </div>
-            <div class="carousel-item" data-bs-interval="4000">
-              <img src="assets/images/about_gym.jpg" class="d-block w-100" alt="Suasana Latihan">
-              <div class="carousel-caption d-none d-md-block">
-                <h5>Atmosfer Intensif</h5>
-                <p>Lingkungan yang mendukung fokus dan disiplin tinggi.</p>
-              </div>
-            </div>
-            <div class="carousel-item" data-bs-interval="4000">
-              <img src="assets/images/hero_bg.jpg" class="d-block w-100" alt="Interior">
-              <div class="carousel-caption d-none d-md-block">
-                <h5>Fasilitas Premium</h5>
-                <p>Desain industrial yang memacu adrenalin setiap sesi latihan.</p>
-              </div>
-            </div>
-          </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#gymCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#gymCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 6. PRICING ==================== -->
-    <section id="pricing" class="py-5">
+    <!-- ═══════════════════════════════════════════════════════════════
+         6. PRICING / MEMBERSHIP
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="pricing" class="pricing-section py-5">
       <div class="container py-5">
-        <div class="text-center mb-5">
-          <h2 class="display-4 fw-bold">PAKET MEMBERSHIP</h2>
-          <p class="text-muted">Investasi untuk versi terbaik dirimu.</p>
+        <!-- Header -->
+        <div class="row justify-content-center mb-5 text-center">
+          <div class="col-lg-6 fade-up">
+            <div class="section-label justify-content-center">Membership</div>
+            <h2 class="section-title">PAKET<br><span class="text-flame">MEMBERSHIP</span></h2>
+            <p class="section-desc mx-auto">
+              Investasi untuk versi terbaik dirimu. Pilih paket yang sesuai dengan intensitas latihanmu.
+            </p>
+          </div>
         </div>
-        <div class="row g-4 justify-content-center">
+
+        <!-- Pricing Cards -->
+        <div class="row g-4 justify-content-center align-items-center">
+
           <!-- Daily Pass -->
-          <div class="col-md-4">
-            <div class="card h-100 bg-dark text-white border-secondary">
-              <div class="card-body p-5">
-                <h4 class="fw-bold">Daily Pass</h4>
-                <div class="display-6 fw-bold mb-4">Rp 20.000</div>
-                <ul class="list-unstyled mb-5 text-muted">
-                  <li class="mb-2">✓ Akses 1 Kali Datang</li>
-                  <li class="mb-2">✓ Seluruh Fasilitas</li>
-                  <li class="mb-2">✓ Loker & Ruang Ganti</li>
-                </ul>
-                <button class="btn btn-outline-light w-100 py-3 fw-bold open-join-modal" data-plan="Daily Pass">AMBIL SEKARANG</button>
+          <div class="col-md-4 col-lg-3 fade-up">
+            <div class="card pricing-card h-100">
+              <div class="card-body p-4 p-xl-5">
+                <p class="pricing-plan-name">Daily Pass</p>
+                <div class="pricing-price">Rp 20K</div>
+                <p class="pricing-period">per kunjungan</p>
+                <div class="mb-4">
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Akses 1 Kali Datang
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Seluruh Fasilitas
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Loker &amp; Ruang Ganti
+                  </div>
+                </div>
+                <button class="btn btn-outline-danger w-100 py-2 fw-bold open-join-modal"
+                        data-plan="Daily Pass" id="btn-daily-pass">
+                  AMBIL SEKARANG
+                </button>
               </div>
             </div>
           </div>
-          <!-- Monthly -->
-          <div class="col-md-4">
-            <div class="card h-100 bg-dark text-white border-danger" style="border-width: 2px;">
-              <div class="card-body p-5">
-                <div class="badge bg-danger mb-2">PALING DIMINATI</div>
-                <h4 class="fw-bold">Bulanan</h4>
-                <div class="display-6 fw-bold mb-4 text-danger">Rp 150.000</div>
-                <ul class="list-unstyled mb-5 text-muted">
-                  <li class="mb-2">✓ Akses Tak Terbatas</li>
-                  <li class="mb-2">✓ Orientasi Alat Pemula</li>
-                  <li class="mb-2">✓ Konsultasi Program</li>
-                  <li class="mb-2">✓ Bebas Datang Kapanpun</li>
-                </ul>
-                <button class="btn btn-danger w-100 py-3 fw-bold open-join-modal" data-plan="Bulanan">AMBIL SEKARANG</button>
+
+          <!-- Bulanan (Featured) -->
+          <div class="col-md-4 col-lg-4 fade-up">
+            <div class="card pricing-card card-featured h-100">
+              <!-- Popular badge -->
+              <div class="pricing-badge">PALING DIMINATI</div>
+              <div class="card-body p-4 p-xl-5">
+                <p class="pricing-plan-name text-flame">Bulanan</p>
+                <div class="pricing-price text-danger">Rp 150K</div>
+                <p class="pricing-period">per bulan</p>
+                <div class="mb-4">
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Akses Tak Terbatas
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Orientasi Alat Pemula
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Konsultasi Program
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Bebas Datang Kapanpun
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Progress Tracking
+                  </div>
+                </div>
+                <button class="btn btn-danger w-100 py-2 fw-bold open-join-modal"
+                        data-plan="Bulanan" id="btn-monthly">
+                  AMBIL SEKARANG
+                </button>
               </div>
+            </div>
+          </div>
+
+          <!-- 3 Bulan -->
+          <div class="col-md-4 col-lg-3 fade-up">
+            <div class="card pricing-card h-100">
+              <div class="card-body p-4 p-xl-5">
+                <p class="pricing-plan-name">3 Bulan</p>
+                <div class="pricing-price">Rp 400K</div>
+                <p class="pricing-period">per 3 bulan</p>
+                <div class="mb-4">
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Semua Benefit Bulanan
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Hemat Rp 50.000
+                  </div>
+                  <div class="pricing-feature">
+                    <svg viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                    Priority Trainer Access
+                  </div>
+                </div>
+                <button class="btn btn-outline-danger w-100 py-2 fw-bold open-join-modal"
+                        data-plan="3 Bulan" id="btn-3month">
+                  AMBIL SEKARANG
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /row -->
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         7. TESTIMONIALS
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="testimonials" class="testimonials-section py-5">
+      <div class="container py-5">
+        <!-- Header -->
+        <div class="row justify-content-center mb-5 text-center">
+          <div class="col-lg-6 fade-up">
+            <div class="section-label justify-content-center">Testimoni Member</div>
+            <h2 class="section-title">APA KATA<br><span class="text-flame">MEREKA</span></h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4 fade-up">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Suasana gym-nya beda banget — serius tapi supportif. Trainer-nya juga
+                nggak asal, beneran pantau progres gue tiap sesi."
+              </p>
+              <div class="testimonial-author">Budi Santoso</div>
+              <div class="testimonial-role">Member Bulanan — Sejak 2023</div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Dalam 3 bulan berat badan turun 8 kg. Program Fat Loss di sini
+                structured banget. Harganya juga sangat terjangkau untuk Magelang."
+              </p>
+              <div class="testimonial-author">Dewi Rahayu</div>
+              <div class="testimonial-role">Program Fat Loss — Sejak 2024</div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up">
+            <div class="testimonial-card">
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Peralatan lengkap, bersih, dan terawat. Saya sudah pernah gym di
+                beberapa tempat di Magelang, dan Guntur Geni yang paling recommended."
+              </p>
+              <div class="testimonial-author">Arif Wicaksono</div>
+              <div class="testimonial-role">Member 3 Bulan — Sejak 2025</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 7. LOCATION ==================== -->
-    <section id="location" class="py-5 bg-dark">
+    <!-- ═══════════════════════════════════════════════════════════════
+         8. LOCATION / CONTACT
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="location" class="location-section py-5">
       <div class="container py-5">
         <div class="row g-5 align-items-center">
-          <div class="col-lg-6">
-            <h2 class="display-5 fw-bold mb-4">LOKASI KAMI</h2>
-            <p class="lead text-muted mb-4">
-              Jl. Dr. Koesen Hirohusodo Timur, Gelangan, Kec. Magelang Tengah, Kota Magelang, Jawa Tengah 56112
-            </p>
-            <div class="mb-4">
-              <div class="fw-bold text-white">Jam Operasional:</div>
-              <div class="text-muted">Senin - Sabtu: 06.30 - 21.00 WIB</div>
-              <div class="text-danger fw-bold">Minggu: Tutup</div>
+          <!-- Info Column -->
+          <div class="col-lg-5 fade-up">
+            <div class="section-label">Lokasi &amp; Jam Buka</div>
+            <h2 class="section-title mb-4">TEMUKAN<br><span class="text-flame">KAMI</span></h2>
+
+            <div class="info-row">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
+              <div class="info-text">
+                <strong>Alamat</strong>
+                <span>Jl. Dr. Koesen Hirohusodo Timur, Gelangan,<br>Kec. Magelang Tengah, Kota Magelang 56112</span>
+              </div>
             </div>
-            <a href="https://share.google/h8ZCGQ0nk6QjNFDZx" target="_blank" class="btn btn-warning btn-lg px-5 fw-bold text-dark">
+
+            <div class="info-row">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              </div>
+              <div class="info-text">
+                <strong>Jam Operasional</strong>
+                <span>Senin – Sabtu: 06.30 – 21.00 WIB</span>
+                <br><span style="color: var(--primary-500); font-weight: 700; font-size:0.9rem;">Minggu: Tutup</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              </div>
+              <div class="info-text">
+                <strong>Instagram</strong>
+                <span>
+                  <a href="https://www.instagram.com/gym.guntur_geni"
+                     target="_blank" rel="noopener"
+                     style="color: var(--text-muted); text-decoration: none; transition: color 0.2s;"
+                     onmouseover="this.style.color='var(--primary-400)'"
+                     onmouseout="this.style.color='var(--text-muted)'">
+                    @gym.guntur_geni
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <a href="https://share.google/h8ZCGQ0nk6QjNFDZx"
+               target="_blank" rel="noopener"
+               class="btn btn-warning btn-lg px-5 fw-bold mt-2" id="btn-maps">
               BUKA DI GOOGLE MAPS
             </a>
           </div>
-          <div class="col-lg-6">
-            <div class="rounded overflow-hidden shadow-lg border border-secondary" style="height: 400px;">
-              <!-- Placeholder for Map Preview Image to keep it lightweight -->
-              <div class="w-100 h-100 bg-secondary d-flex align-items-center justify-content-center text-white flex-column">
-                <svg width="60" height="60" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                <div class="mt-3">Peta Magelang Tengah</div>
-              </div>
-            </div>
+
+          <!-- Map Column -->
+          <div class="col-lg-7 fade-up">
+            <a href="https://share.google/h8ZCGQ0nk6QjNFDZx"
+               target="_blank" rel="noopener"
+               class="map-placeholder text-decoration-none" id="map-preview">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <strong style="font-family: var(--font-heading); font-size:1.1rem; letter-spacing:0.06em; text-transform:uppercase; color: var(--text-muted);">Peta Magelang Tengah</strong>
+              <span style="font-size:0.82rem; color: var(--text-dim);">Klik untuk buka Google Maps</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== 8. FOOTER ==================== -->
-  <footer class="py-5 bg-black text-white border-top border-secondary">
-    <div class="container py-3">
-      <div class="row g-4">
-        <div class="col-lg-4">
-          <div class="logo-text mb-4" style="font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem;">
-            GUNTUR<span style="color: var(--primary-500);">GENI</span>
+  <!-- ═══════════════════════════════════════════════════════════════
+       9. FOOTER
+       ═══════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Brand Column -->
+        <div class="col-lg-5">
+          <span class="footer-logo-text">GUNTUR<span>GENI</span></span>
+          <p class="footer-desc">
+            Membangun disiplin dan kekuatan fisik bagi warga Magelang. Kami bukan sekadar gym —
+            kami adalah tempat di mana karakter dibentuk.
+          </p>
+          <div class="d-flex gap-2 mt-4">
+            <a href="https://www.instagram.com/gym.guntur_geni"
+               target="_blank" rel="noopener"
+               class="social-btn" aria-label="Instagram" id="footer-instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://wa.me/6281234567890"
+               target="_blank" rel="noopener"
+               class="social-btn" aria-label="WhatsApp" id="footer-whatsapp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+            </a>
           </div>
-          <p class="text-muted">Membangun disiplin dan kekuatan fisik bagi warga Magelang sejak berdirinya. Bergabunglah dengan komunitas kami.</p>
         </div>
-        <div class="col-lg-4">
-          <h5 class="fw-bold mb-4">Navigasi</h5>
-          <ul class="list-unstyled text-muted">
-            <li class="mb-2"><a href="#home" class="text-decoration-none">Beranda</a></li>
-            <li class="mb-2"><a href="#about" class="text-decoration-none">Tentang Kami</a></li>
-            <li class="mb-2"><a href="#programs" class="text-decoration-none">Program</a></li>
-            <li class="mb-2"><a href="#pricing" class="text-decoration-none">Membership</a></li>
-          </ul>
+
+        <!-- Navigation -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="footer-col-title">Navigasi</div>
+          <nav>
+            <a class="footer-link" href="#home">Beranda</a>
+            <a class="footer-link" href="#about">Tentang Kami</a>
+            <a class="footer-link" href="#programs">Program Latihan</a>
+            <a class="footer-link" href="#pricing">Membership</a>
+            <a class="footer-link" href="#gallery">Galeri</a>
+            <a class="footer-link" href="#location">Lokasi</a>
+          </nav>
         </div>
-        <div class="col-lg-4 text-lg-end">
-          <h5 class="fw-bold mb-4">Ikuti Kami</h5>
-          <a href="https://www.instagram.com/gym.guntur_geni" class="text-white text-decoration-none fs-4">
-            <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
+
+        <!-- Hours -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="footer-col-title">Jam Operasional</div>
+          <div style="font-size:0.9rem;">
+            <div class="d-flex justify-content-between py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+              <span style="color: var(--text-muted);">Senin – Sabtu</span>
+              <span style="color: var(--text-main); font-weight: 600;">06.30 – 21.00</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span style="color: var(--text-muted);">Minggu</span>
+              <span style="color: var(--primary-500); font-weight: 700;">TUTUP</span>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a href="#pricing"
+               class="btn btn-primary w-100 fw-bold" id="footer-cta">
+              DAFTAR MEMBER
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="mt-5 text-center text-muted small">
-        &copy; 2026 Guntur Geni Gym Magelang. Built with Bootstrap 5.
+
+      </div><!-- /row -->
+
+      <hr class="footer-divider">
+
+      <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+        <p class="footer-bottom-text mb-0">
+          &copy; 2026 Guntur Geni Gym Magelang. All rights reserved.
+        </p>
+        <p class="footer-bottom-text mb-0">
+          Built with Bootstrap 5 &amp; love for fitness.
+        </p>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== 9. MODALS ==================== -->
-  <div class="modal fade" id="joinModal" tabindex="-1">
+  <!-- ═══════════════════════════════════════════════════════════════
+       10. MODAL — PENDAFTARAN MEMBER
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-labelledby="modalPlanTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content bg-dark text-white border-secondary">
-        <div class="modal-header border-secondary">
-          <h5 class="modal-title fw-bold" id="modalPlanTitle">PENDAFTARAN MEMBER</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalPlanTitle">PENDAFTARAN MEMBER</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form id="joinForm">
-            <input type="hidden" id="modalPlanInput">
+          <form id="joinForm" novalidate>
+            <input type="hidden" id="modalPlanInput" value="">
+
             <div class="mb-3">
-              <label class="form-label">Nama Lengkap</label>
-              <input type="text" class="form-control bg-black text-white border-secondary" required>
+              <label class="form-label" for="modalName">Nama Lengkap</label>
+              <input type="text" class="form-control" id="modalName"
+                     placeholder="Masukkan nama lengkap Anda" required autocomplete="name">
             </div>
-            <div class="mb-3">
-              <label class="form-label">Nomor WhatsApp</label>
-              <input type="tel" class="form-control bg-black text-white border-secondary" placeholder="0812..." required>
+
+            <div class="mb-4">
+              <label class="form-label" for="modalPhone">Nomor WhatsApp</label>
+              <input type="tel" class="form-control" id="modalPhone"
+                     placeholder="Contoh: 081234567890" required autocomplete="tel">
             </div>
-            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-3">LANJUTKAN KE WHATSAPP</button>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" id="btn-modal-submit">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" class="me-2" style="vertical-align:-3px;">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/>
+              </svg>
+              LANJUTKAN KE WHATSAPP
+            </button>
           </form>
         </div>
       </div>
@@ -390,32 +711,52 @@
   </div>
 
   <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  
-  <!-- Custom Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS Modules -->
   <script src="js/main.js"></script>
-  
+  <script src="js/navigation.js"></script>
+
   <script>
-    // Simple Modal Trigger for Bootstrap
+    /* ── Bootstrap Modal Trigger for Pricing Buttons ── */
     document.querySelectorAll('.open-join-modal').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const plan = this.getAttribute('data-plan');
-        document.getElementById('modalPlanTitle').innerText = 'DAFTAR: ' + plan.toUpperCase();
+      btn.addEventListener('click', function () {
+        const plan = this.getAttribute('data-plan') || 'Member Baru';
+        document.getElementById('modalPlanTitle').textContent = 'DAFTAR: ' + plan.toUpperCase();
         document.getElementById('modalPlanInput').value = plan;
-        const myModal = new bootstrap.Modal(document.getElementById('joinModal'));
-        myModal.show();
+        new bootstrap.Modal(document.getElementById('joinModal')).show();
       });
     });
 
-    // Form handler
-    document.getElementById('joinForm').addEventListener('submit', function(e) {
+    /* ── Join Form → WhatsApp redirect ── */
+    document.getElementById('joinForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      const plan = document.getElementById('modalPlanInput').value;
-      const name = this.querySelector('input[type="text"]').value;
-      const wa = "6281234567890"; // Ganti dengan nomor asli
-      const text = `Halo Guntur Geni Gym, saya ${name} ingin mendaftar paket ${plan}.`;
+      const name  = document.getElementById('modalName').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const plan  = document.getElementById('modalPlanInput').value;
+      if (!name || !phone) return;
+
+      const wa   = '6281234567890'; // ← Ganti dengan nomor asli
+      const text = `Halo Admin Guntur Geni Gym! Saya *${name}* (📱 ${phone}) ingin mendaftar paket *${plan}*. Tolong info prosedur selanjutnya ya!`;
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank');
+
+      bootstrap.Modal.getInstance(document.getElementById('joinModal')).hide();
+      this.reset();
     });
+
+    /* ── Navbar scroll effect ── */
+    (function () {
+      const nav = document.getElementById('mainNavbar');
+      const onScroll = () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
   </script>
 </body>
 </html>
