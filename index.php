@@ -58,8 +58,8 @@
           <li class="nav-item"><a class="nav-link px-3" href="#home">Beranda</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#about">Tentang</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#programs">Program</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="#pricing">Membership</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#gallery">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#pricing">Membership</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#location">Lokasi</a></li>
           <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
             <a href="#pricing" class="btn btn-primary px-4 py-2 fw-bold">
