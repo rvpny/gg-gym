@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to .env and hidden files
+    <FilesMatch "^\.|\.(env|json|lock|git|yml|yaml|md)$">
+        Require all denied
+    </FilesMatch>
+
+    # Forward all requests into the public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+Options -Indexes
