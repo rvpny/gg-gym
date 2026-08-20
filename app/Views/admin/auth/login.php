@@ -104,21 +104,43 @@
             <div class="brand-subtitle">Tactical Fitness Admin Command</div>
         </div>
 
-        <?php if (has_flash('error')): ?>
-            <div class="alert alert-danger alert-dismissible fade show border-0 bg-danger bg-opacity-25 text-white" role="alert">
-                <i class="fa-solid fa-triangle-exclamation me-2 text-danger"></i>
-                <?= e(get_flash('error')) ?>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
-            </div>
-        <?php endif; ?>
-
-        <?php if (has_flash('success')): ?>
-            <div class="alert alert-success alert-dismissible fade show border-0 bg-success bg-opacity-25 text-white" role="alert">
-                <i class="fa-solid fa-circle-check me-2 text-success"></i>
-                <?= e(get_flash('success')) ?>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
-            </div>
-        <?php endif; ?>
+        <!-- Centralized Bootstrap Toast Notification Container -->
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <?php foreach (get_flashes() as $type => $message): ?>
+                <?php
+                    $bgClass = match ($type) {
+                        'success' => 'bg-success text-white',
+                        'error', 'danger' => 'bg-danger text-white',
+                        'warning' => 'bg-warning text-dark',
+                        default => 'bg-dark text-white'
+                    };
+                    $iconClass = match ($type) {
+                        'success' => 'fa-solid fa-circle-check text-white',
+                        'error', 'danger' => 'fa-solid fa-triangle-exclamation text-white',
+                        'warning' => 'fa-solid fa-circle-exclamation text-dark',
+                        default => 'fa-solid fa-bell text-white'
+                    };
+                    $titleText = match ($type) {
+                        'success' => 'Berhasil',
+                        'error', 'danger' => 'Gagal Masuk',
+                        default => 'Notifikasi'
+                    };
+                    $isDarkBg = !in_array($type, ['warning', 'info']);
+                ?>
+                <div class="toast align-items-center <?= $bgClass ?> border-0 shadow-lg mb-2" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4500" data-bs-autohide="true">
+                    <div class="d-flex">
+                        <div class="toast-body d-flex align-items-center gap-3 py-3 px-3 fs-6">
+                            <i class="<?= $iconClass ?> fa-xl"></i>
+                            <div>
+                                <strong class="d-block small text-uppercase fw-bold" style="letter-spacing: 0.5px; opacity: 0.9;"><?= e($titleText) ?></strong>
+                                <span><?= e($message) ?></span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close <?= $isDarkBg ? 'btn-close-white' : '' ?> me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
 
         <form action="<?= url('/admin/login') ?>" method="POST">
             <?= csrf_field() ?>
@@ -172,5 +194,15 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.map(function (toastEl) {
+                const toast = new bootstrap.Toast(toastEl, { delay: 4500 });
+                toast.show();
+                return toast;
+            });
+        });
+    </script>
 </body>
 </html>

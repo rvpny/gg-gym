@@ -16,15 +16,15 @@
 
     <style>
         :root {
-            --bg-body: #0d0e12;
-            --bg-sidebar: #13151b;
-            --bg-card: #181b22;
-            --bg-card-hover: #1f232c;
+            --bg-body: #757678;
+            --bg-sidebar: #303031;
+            --bg-card: #9d9ea0;
+            --bg-card-hover: #86878c;
             --border-color: rgba(255, 255, 255, 0.08);
             --color-primary: #e63946;
             --color-gold: #ffb703;
             --text-main: #f1faee;
-            --text-muted: #8d99ae;
+            --text-muted: #d8d9da;
         }
 
         body {
@@ -262,6 +262,10 @@
                 <i class="fa-solid fa-gauge-high"></i>
                 <span>Dashboard</span>
             </a>
+            <a href="<?= url('/admin/members') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'members' ? 'active' : '' ?>">
+                <i class="fa-solid fa-users"></i>
+                <span>Data Member</span>
+            </a>
 
             <div class="nav-section-title mt-3">Konten & Program</div>
             <a href="<?= url('/admin/memberships') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'memberships' ? 'active' : '' ?>">
@@ -324,25 +328,50 @@
             </div>
         </header>
 
+        <!-- Centralized Bootstrap Toast Notification Container -->
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+            <?php foreach (get_flashes() as $type => $message): ?>
+                <?php
+                    $bgClass = match ($type) {
+                        'success' => 'bg-success text-white',
+                        'error', 'danger' => 'bg-danger text-white',
+                        'warning' => 'bg-warning text-dark',
+                        'info' => 'bg-info text-dark',
+                        default => 'bg-dark text-white'
+                    };
+                    $iconClass = match ($type) {
+                        'success' => 'fa-solid fa-circle-check text-white',
+                        'error', 'danger' => 'fa-solid fa-triangle-exclamation text-white',
+                        'warning' => 'fa-solid fa-circle-exclamation text-dark',
+                        'info' => 'fa-solid fa-circle-info text-dark',
+                        default => 'fa-solid fa-bell text-white'
+                    };
+                    $titleText = match ($type) {
+                        'success' => 'Berhasil',
+                        'error', 'danger' => 'Gagal / Kesalahan',
+                        'warning' => 'Perhatian',
+                        'info' => 'Informasi',
+                        default => 'Notifikasi'
+                    };
+                    $isDarkBg = !in_array($type, ['warning', 'info']);
+                ?>
+                <div class="toast align-items-center <?= $bgClass ?> border-0 shadow-lg mb-2" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4500" data-bs-autohide="true">
+                    <div class="d-flex">
+                        <div class="toast-body d-flex align-items-center gap-3 py-3 px-3 fs-6">
+                            <i class="<?= $iconClass ?> fa-xl"></i>
+                            <div>
+                                <strong class="d-block small text-uppercase fw-bold" style="letter-spacing: 0.5px; opacity: 0.9;"><?= e($titleText) ?></strong>
+                                <span><?= e($message) ?></span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close <?= $isDarkBg ? 'btn-close-white' : '' ?> me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
         <!-- Content Body -->
         <main class="admin-content">
-            <!-- Flash Notifications -->
-            <?php if (has_flash('success')): ?>
-                <div class="alert alert-success alert-dismissible fade show border-0 bg-success bg-opacity-25 text-white" role="alert">
-                    <i class="fa-solid fa-circle-check me-2 text-success"></i>
-                    <?= e(get_flash('success')) ?>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
-                </div>
-            <?php endif; ?>
-
-            <?php if (has_flash('error')): ?>
-                <div class="alert alert-danger alert-dismissible fade show border-0 bg-danger bg-opacity-25 text-white" role="alert">
-                    <i class="fa-solid fa-circle-exclamation me-2 text-danger"></i>
-                    <?= e(get_flash('error')) ?>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
-                </div>
-            <?php endif; ?>
-
             <!-- Rendered Dynamic Content -->
             <?= $content ?? '' ?>
         </main>
@@ -350,5 +379,17 @@
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast Auto-init Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.map(function (toastEl) {
+                const toast = new bootstrap.Toast(toastEl, { delay: 4500 });
+                toast.show();
+                return toast;
+            });
+        });
+    </script>
 </body>
 </html>

@@ -10,11 +10,15 @@ class Exercise
     public static function all(bool $activeOnly = false): array
     {
         $pdo = Database::getConnection();
-        $sql = 'SELECT * FROM exercises';
+        $sql = '
+            SELECT e.*, COUNT(we.id) AS total_workouts
+            FROM exercises e
+            LEFT JOIN workout_exercises we ON e.id = we.exercise_id
+        ';
         if ($activeOnly) {
-            $sql .= " WHERE status = 'active'";
+            $sql .= " WHERE e.status = 'active'";
         }
-        $sql .= ' ORDER BY name ASC';
+        $sql .= ' GROUP BY e.id ORDER BY e.name ASC';
         return $pdo->query($sql)->fetchAll();
     }
 
@@ -25,6 +29,20 @@ class Exercise
         $stmt->execute([$id]);
         $row = $stmt->fetch();
         return $row ?: null;
+    }
+
+    public static function getWorkouts(int $exerciseId): array
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare('
+            SELECT w.*, we.sets, we.reps, we.duration_seconds, we.sort_order
+            FROM workouts w
+            JOIN workout_exercises we ON w.id = we.workout_id
+            WHERE we.exercise_id = ?
+            ORDER BY w.name ASC
+        ');
+        $stmt->execute([$exerciseId]);
+        return $stmt->fetchAll();
     }
 
     public static function create(array $data): int|false
@@ -79,8 +97,22 @@ class Exercise
     public static function delete(int $id): bool
     {
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare('DELETE FROM exercises WHERE id = ?');
-        return $stmt->execute([$id]);
+        $pdo->beginTransaction();
+
+        try {
+            // Remove from workout_exercises pivot table
+            $pdo->prepare('DELETE FROM workout_exercises WHERE exercise_id = ?')->execute([$id]);
+
+            // Remove from exercises table
+            $pdo->prepare('DELETE FROM exercises WHERE id = ?')->execute([$id]);
+
+            $pdo->commit();
+            return true;
+        } catch (\Exception $e) {
+            $pdo->rollBack();
+            error_log('Error deleting exercise: ' . $e->getMessage());
+            return false;
+        }
     }
 
     public static function count(): int

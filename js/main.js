@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = document.getElementById('formMessage')?.value ?? '';
 
       const text = `Halo Guntur Geni Gym Magelang,%0A%0ASaya *${encodeURIComponent(name)}* (📱 ${encodeURIComponent(phone)}) tertarik dengan program *${encodeURIComponent(program)}*.%0A%0A*Pesan:* ${encodeURIComponent(message)}`;
-      window.open(`https://wa.me/6281234567890?text=${text}`, '_blank');
+      window.open(`https://wa.me/6285866330781?text=${text}`, '_blank');
     });
   }
 

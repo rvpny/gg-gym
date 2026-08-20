@@ -14,10 +14,12 @@ $formAction = $isEdit ? url('/admin/workouts/edit/' . $workout['id']) : url('/ad
 </div>
 
 <div class="card-custom mb-4">
-    <form action="<?= $formAction ?>" method="POST">
+    <form action="<?= $formAction ?>" method="POST" id="workoutForm">
         <?= csrf_field() ?>
 
-        <h5 class="fw-bold text-white mb-3 border-bottom border-secondary border-opacity-25 pb-2">Informasi Program</h5>
+        <h5 class="fw-bold text-white mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+            <i class="fa-solid fa-fire text-danger me-2"></i>Informasi Program
+        </h5>
 
         <div class="row g-3">
             <div class="col-12 col-md-6">
@@ -78,13 +80,31 @@ $formAction = $isEdit ? url('/admin/workouts/edit/' . $workout['id']) : url('/ad
             </div>
         </div>
 
-        <!-- Exercise Items Selection -->
+        <!-- Exercise Items Selection (Many-to-Many) -->
         <div class="mt-5 mb-3 d-flex justify-content-between align-items-center border-bottom border-secondary border-opacity-25 pb-2">
-            <h5 class="fw-bold text-white mb-0">Daftar Gerakan (Exercises) Dalam Program Ini</h5>
-            <button type="button" class="btn btn-sm btn-outline-warning" id="btnAddExercise">
-                <i class="fa-solid fa-plus me-1"></i> Tambah Gerakan
-            </button>
+            <div>
+                <h5 class="fw-bold text-white mb-0">
+                    <i class="fa-solid fa-dumbbell text-warning me-2"></i>Daftar Gerakan (Exercises) Dalam Program
+                </h5>
+                <small class="text-muted">Gunakan gerakan yang sudah ada di database atau tambah gerakan baru.</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="<?= url('/admin/exercises/create') ?>" target="_blank" class="btn btn-sm btn-outline-info" title="Buka form exercise baru di tab baru">
+                    <i class="fa-solid fa-plus me-1"></i> Buat Exercise Baru
+                </a>
+                <button type="button" class="btn btn-sm btn-warning fw-bold" id="btnAddExercise">
+                    <i class="fa-solid fa-plus me-1"></i> Tambah Gerakan ke Program
+                </button>
+            </div>
         </div>
+
+        <?php if (empty($availableExercises)): ?>
+            <div class="alert alert-warning bg-warning bg-opacity-10 border-warning border-opacity-25 text-warning p-3">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                Belum ada database gerakan (exercise) aktif.
+                <a href="<?= url('/admin/exercises/create') ?>" class="text-warning fw-bold text-decoration-underline">Tambah Exercise</a> terlebih dahulu.
+            </div>
+        <?php endif; ?>
 
         <div id="exerciseList" class="d-flex flex-column gap-3 mb-4">
             <?php if (!empty($selectedExercises)): ?>
@@ -104,20 +124,32 @@ $formAction = $isEdit ? url('/admin/workouts/edit/' . $workout['id']) : url('/ad
                             </div>
                             <div class="col-4 col-md-2">
                                 <label class="small text-muted fw-bold d-block">SETS</label>
-                                <input type="number" name="exercises[<?= $index ?>][sets]" value="<?= e($item['sets'] ?? '4') ?>" class="form-control form-control-custom" placeholder="4">
+                                <input type="number" name="exercises[<?= $index ?>][sets]" value="<?= e($item['sets'] ?? '4') ?>" class="form-control form-control-custom" placeholder="4" min="1">
                             </div>
                             <div class="col-4 col-md-2">
                                 <label class="small text-muted fw-bold d-block">REPS</label>
-                                <input type="number" name="exercises[<?= $index ?>][reps]" value="<?= e($item['reps'] ?? '12') ?>" class="form-control form-control-custom" placeholder="12">
+                                <input type="number" name="exercises[<?= $index ?>][reps]" value="<?= e($item['reps'] ?? '12') ?>" class="form-control form-control-custom" placeholder="12" min="1">
                             </div>
-                            <div class="col-4 col-md-3">
+                            <div class="col-4 col-md-2">
                                 <label class="small text-muted fw-bold d-block">DURASI (DETIK)</label>
-                                <input type="number" name="exercises[<?= $index ?>][duration_seconds]" value="<?= e($item['duration_seconds'] ?? '') ?>" class="form-control form-control-custom" placeholder="Opsional (misal: 60)">
+                                <input type="number" name="exercises[<?= $index ?>][duration_seconds]" value="<?= e($item['duration_seconds'] ?? '') ?>" class="form-control form-control-custom" placeholder="Opsional (misal: 60)" min="0">
                             </div>
-                            <div class="col-12 col-md-1 text-end pt-md-3">
-                                <button type="button" class="btn btn-outline-danger btn-sm btn-remove-row" title="Hapus Gerakan">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
+                            <div class="col-6 col-md-1">
+                                <label class="small text-muted fw-bold d-block">URUTAN</label>
+                                <input type="number" name="exercises[<?= $index ?>][sort_order]" value="<?= e($item['sort_order'] ?? ($index + 1)) ?>" class="form-control form-control-custom exercise-sort-order" min="1">
+                            </div>
+                            <div class="col-6 col-md-1 text-end pt-md-3">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-move-up" title="Geser ke Atas">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-move-down" title="Geser ke Bawah">
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger btn-sm btn-remove-row" title="Hapus Gerakan">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -149,20 +181,32 @@ $formAction = $isEdit ? url('/admin/workouts/edit/' . $workout['id']) : url('/ad
             </div>
             <div class="col-4 col-md-2">
                 <label class="small text-muted fw-bold d-block">SETS</label>
-                <input type="number" name="exercises[__INDEX__][sets]" value="4" class="form-control form-control-custom" placeholder="4">
+                <input type="number" name="exercises[__INDEX__][sets]" value="4" class="form-control form-control-custom" placeholder="4" min="1">
             </div>
             <div class="col-4 col-md-2">
                 <label class="small text-muted fw-bold d-block">REPS</label>
-                <input type="number" name="exercises[__INDEX__][reps]" value="12" class="form-control form-control-custom" placeholder="12">
+                <input type="number" name="exercises[__INDEX__][reps]" value="12" class="form-control form-control-custom" placeholder="12" min="1">
             </div>
-            <div class="col-4 col-md-3">
+            <div class="col-4 col-md-2">
                 <label class="small text-muted fw-bold d-block">DURASI (DETIK)</label>
-                <input type="number" name="exercises[__INDEX__][duration_seconds]" class="form-control form-control-custom" placeholder="Opsional">
+                <input type="number" name="exercises[__INDEX__][duration_seconds]" class="form-control form-control-custom" placeholder="Opsional" min="0">
             </div>
-            <div class="col-12 col-md-1 text-end pt-md-3">
-                <button type="button" class="btn btn-outline-danger btn-sm btn-remove-row" title="Hapus Gerakan">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
+            <div class="col-6 col-md-1">
+                <label class="small text-muted fw-bold d-block">URUTAN</label>
+                <input type="number" name="exercises[__INDEX__][sort_order]" value="__SORT__" class="form-control form-control-custom exercise-sort-order" min="1">
+            </div>
+            <div class="col-6 col-md-1 text-end pt-md-3">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-move-up" title="Geser ke Atas">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm btn-move-down" title="Geser ke Bawah">
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm btn-remove-row" title="Hapus Gerakan">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -175,16 +219,54 @@ $formAction = $isEdit ? url('/admin/workouts/edit/' . $workout['id']) : url('/ad
         const list = document.getElementById('exerciseList');
         const tmpl = document.getElementById('exerciseRowTemplate').innerHTML;
 
-        btnAdd.addEventListener('click', function() {
-            const html = tmpl.replace(/__INDEX__/g, rowIdx++);
-            const div = document.createElement('div');
-            div.innerHTML = html;
-            list.appendChild(div.firstElementChild);
-        });
+        function updateSortOrders() {
+            const rows = list.querySelectorAll('.exercise-row');
+            rows.forEach((row, idx) => {
+                const sortInput = row.querySelector('.exercise-sort-order');
+                if (sortInput) sortInput.value = idx + 1;
+            });
+        }
+
+        if (btnAdd) {
+            btnAdd.addEventListener('click', function() {
+                const currentCount = list.querySelectorAll('.exercise-row').length;
+                let html = tmpl.replace(/__INDEX__/g, rowIdx++);
+                html = html.replace(/__SORT__/g, currentCount + 1);
+                const div = document.createElement('div');
+                div.innerHTML = html;
+                list.appendChild(div.firstElementChild);
+                updateSortOrders();
+            });
+        }
 
         list.addEventListener('click', function(e) {
-            if (e.target.closest('.btn-remove-row')) {
-                e.target.closest('.exercise-row').remove();
+            const removeBtn = e.target.closest('.btn-remove-row');
+            if (removeBtn) {
+                removeBtn.closest('.exercise-row').remove();
+                updateSortOrders();
+                return;
+            }
+
+            const moveUpBtn = e.target.closest('.btn-move-up');
+            if (moveUpBtn) {
+                const row = moveUpBtn.closest('.exercise-row');
+                const prev = row.previousElementSibling;
+                if (prev) {
+                    list.insertBefore(row, prev);
+                    updateSortOrders();
+                }
+                return;
+            }
+
+            const moveDownBtn = e.target.closest('.btn-move-down');
+            if (moveDownBtn) {
+                const row = moveDownBtn.closest('.exercise-row');
+                const next = row.nextElementSibling;
+                if (next) {
+                    list.insertBefore(next, row);
+                    updateSortOrders();
+                }
+                return;
             }
         });
     });

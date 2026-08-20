@@ -77,6 +77,13 @@ function has_flash(string $key): bool
     return isset($_SESSION['_flash'][$key]);
 }
 
+function get_flashes(): array
+{
+    $flashes = $_SESSION['_flash'] ?? [];
+    unset($_SESSION['_flash']);
+    return $flashes;
+}
+
 function csrf_token(): string
 {
     if (empty($_SESSION['_csrf_token'])) {

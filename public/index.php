@@ -10,6 +10,7 @@ use App\Middleware\AuthMiddleware;
 use App\Controllers\HomeController;
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
+use App\Controllers\Admin\MemberController;
 use App\Controllers\Admin\MembershipController;
 use App\Controllers\Admin\WorkoutController;
 use App\Controllers\Admin\ExerciseController;
@@ -39,6 +40,16 @@ $router->post('/admin/logout', [AuthController::class, 'logout']);
 // Dashboard
 $router->get('/admin', [DashboardController::class, 'index'], [AuthMiddleware::class]);
 $router->get('/admin/dashboard', [DashboardController::class, 'index'], [AuthMiddleware::class]);
+
+// Members Management CRUD
+$router->get('/admin/members', [MemberController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/admin/members/create', [MemberController::class, 'create'], [AuthMiddleware::class]);
+$router->post('/admin/members/create', [MemberController::class, 'store'], [AuthMiddleware::class]);
+$router->get('/admin/members/show/{id}', [MemberController::class, 'show'], [AuthMiddleware::class]);
+$router->get('/admin/members/edit/{id}', [MemberController::class, 'edit'], [AuthMiddleware::class]);
+$router->post('/admin/members/edit/{id}', [MemberController::class, 'update'], [AuthMiddleware::class]);
+$router->post('/admin/members/toggle/{id}', [MemberController::class, 'toggleStatus'], [AuthMiddleware::class]);
+$router->post('/admin/members/delete/{id}', [MemberController::class, 'destroy'], [AuthMiddleware::class]);
 
 // Memberships CRUD
 $router->get('/admin/memberships', [MembershipController::class, 'index'], [AuthMiddleware::class]);

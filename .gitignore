@@ -2,3 +2,5 @@
 .env
 .vscode/
 *.log
+
+.playwright-mcp/
