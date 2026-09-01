@@ -5,22 +5,22 @@ namespace App\Controllers;
 use App\Core\View;
 use App\Models\Membership;
 use App\Models\Workout;
-use App\Models\Gallery;
 use App\Models\Message;
+use App\Models\Trainer;
 
 class HomeController
 {
     public function index(): void
     {
         $memberships = Membership::all(true);
-        $workouts = Workout::all(true);
-        $gallery = Gallery::all(true);
+        $trainers    = Trainer::all(true);
+        $workouts    = Workout::all(true);
 
         View::render('public/home', [
             'title'       => 'Guntur Geni Gym | Tactical Fitness & Modern Gym Magelang',
             'memberships' => $memberships,
+            'trainers'    => $trainers,
             'workouts'    => $workouts,
-            'gallery'     => $gallery,
         ]);
     }
 

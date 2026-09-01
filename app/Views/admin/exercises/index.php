@@ -57,12 +57,14 @@
                                     <a href="<?= url('/admin/exercises/edit/' . $item['id']) ?>" class="btn btn-sm btn-outline-warning" title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
-                                    <form action="<?= url('/admin/exercises/delete/' . $item['id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus latihan <?= addslashes($item['name']) ?>?');">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Hapus Latihan"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteConfirmModal"
+                                        data-action="<?= url('/admin/exercises/delete/' . $item['id']) ?>"
+                                        data-title="Hapus Gerakan Latihan"
+                                        data-name="Latihan <?= e($item['name']) ?>">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>

@@ -72,6 +72,11 @@ $today = date('Y-m-d');
                     <option value="active" <?= old('status', $member['status'] ?? 'active') === 'active' ? 'selected' : '' ?>>Aktif</option>
                     <option value="inactive" <?= old('status', $member['status'] ?? '') === 'inactive' ? 'selected' : '' ?>>Non-Aktif (Ditangguhkan)</option>
                 </select>
+                <small class="text-muted">
+                    <?= $isEdit
+                        ? 'Member login ke area member menggunakan email / No. WhatsApp.'
+                        : 'Setelah disimpan, berikan kode aktivasi (tampil di halaman detail) kepada member untuk membuat password.' ?>
+                </small>
             </div>
         </div>
 

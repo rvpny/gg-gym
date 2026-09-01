@@ -140,6 +140,10 @@
     max-width: 85%;
   }
 
+  .trainer-img-wrap {
+    height: 220px;
+  }
+
   .testimonial-card {
     margin-bottom: 0;
   }

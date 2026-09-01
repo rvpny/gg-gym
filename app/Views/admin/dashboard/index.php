@@ -19,21 +19,21 @@
         </div>
     </div>
 
-    <!-- Stat 2: Workouts -->
+    <!-- Stat 2: Trainers -->
     <div class="col-12 col-sm-6 col-xl-3">
         <div class="card-custom h-100 d-flex flex-column justify-content-between">
             <div class="d-flex justify-content-between align-items-start">
                 <div>
-                    <span class="text-muted small text-uppercase fw-bold">Program Workout</span>
-                    <h2 class="mt-2 mb-0 fw-bold text-white"><?= e($stats['total_workouts'] ?? 0) ?></h2>
+                    <span class="text-muted small text-uppercase fw-bold">Layanan Trainer</span>
+                    <h2 class="mt-2 mb-0 fw-bold text-white"><?= e($stats['total_trainers'] ?? 0) ?></h2>
                 </div>
-                <div class="p-3 bg-warning bg-opacity-10 text-warning rounded-3">
-                    <i class="fa-solid fa-fire-flame-curved fa-xl"></i>
+                <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-3">
+                    <i class="fa-solid fa-person-chalkboard fa-xl"></i>
                 </div>
             </div>
             <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
-                <a href="<?= url('/admin/workouts') ?>" class="text-decoration-none small text-warning fw-semibold">
-                    Kelola Workout <i class="fa-solid fa-arrow-right ms-1"></i>
+                <a href="<?= url('/admin/trainers') ?>" class="text-decoration-none small text-primary fw-semibold">
+                    Kelola Trainer <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
             </div>
         </div>
@@ -95,7 +95,10 @@
             </div>
 
             <?php if (empty($recentMessages)): ?>
-                <p class="text-muted text-center py-4 mb-0">Belum ada pesan kontak dari pengunjung.</p>
+                <div class="text-center py-4">
+                    <i class="fa-solid fa-envelope-open text-muted fa-2x mb-2 d-block"></i>
+                    <p class="text-muted small mb-0">Belum ada pesan kontak dari pengunjung.</p>
+                </div>
             <?php else: ?>
                 <div class="table-responsive">
                     <table class="table table-dark-custom table-hover mb-0">
@@ -145,14 +148,14 @@
                 <a href="<?= url('/admin/memberships/create') ?>" class="btn btn-outline-light text-start p-3">
                     <i class="fa-solid fa-plus text-danger me-2"></i> Tambah Paket Membership
                 </a>
+                <a href="<?= url('/admin/trainers/create') ?>" class="btn btn-outline-light text-start p-3">
+                    <i class="fa-solid fa-plus text-primary me-2"></i> Tambah Trainer Baru
+                </a>
                 <a href="<?= url('/admin/workouts/create') ?>" class="btn btn-outline-light text-start p-3">
                     <i class="fa-solid fa-plus text-warning me-2"></i> Buat Program Workout Baru
                 </a>
                 <a href="<?= url('/admin/exercises/create') ?>" class="btn btn-outline-light text-start p-3">
                     <i class="fa-solid fa-plus text-info me-2"></i> Tambah Gerakan Exercise
-                </a>
-                <a href="<?= url('/admin/gallery/create') ?>" class="btn btn-outline-light text-start p-3">
-                    <i class="fa-solid fa-upload text-success me-2"></i> Upload Foto Galeri Baru
                 </a>
             </div>
         </div>

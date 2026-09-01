@@ -38,12 +38,14 @@
                     </a>
                 <?php endif; ?>
 
-                <form action="<?= url('/admin/messages/delete/' . $message['id']) ?>" method="POST" onsubmit="return confirm('Hapus pesan ini secara permanen?');">
-                    <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-outline-danger">
-                        <i class="fa-solid fa-trash me-1"></i> Hapus Pesan
-                    </button>
-                </form>
+                <button type="button" class="btn btn-outline-danger" title="Hapus Pesan"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteConfirmModal"
+                    data-action="<?= url('/admin/messages/delete/' . $message['id']) ?>"
+                    data-title="Hapus Pesan Masuk"
+                    data-name="Pesan dari <?= e($message['name']) ?>">
+                    <i class="fa-solid fa-trash me-1"></i> Hapus Pesan
+                </button>
             </div>
         </div>
     </div>

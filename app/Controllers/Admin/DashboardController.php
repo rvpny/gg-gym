@@ -6,8 +6,8 @@ use App\Core\View;
 use App\Models\Membership;
 use App\Models\Workout;
 use App\Models\Exercise;
-use App\Models\Gallery;
 use App\Models\Message;
+use App\Models\Trainer;
 
 class DashboardController
 {
@@ -15,9 +15,9 @@ class DashboardController
     {
         $stats = [
             'total_memberships' => Membership::count(),
+            'total_trainers'    => Trainer::count(),
             'total_workouts'    => Workout::count(),
             'total_exercises'   => Exercise::count(),
-            'total_gallery'     => Gallery::count(),
             'total_messages'    => Message::count(),
             'unread_messages'   => Message::countUnread(),
         ];

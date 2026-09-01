@@ -57,12 +57,14 @@
                                     <a href="<?= url('/admin/messages/view/' . $msg['id']) ?>" class="btn btn-sm btn-outline-info" title="Buka Pesan">
                                         <i class="fa-solid fa-envelope-open me-1"></i> Baca
                                     </a>
-                                    <form action="<?= url('/admin/messages/delete/' . $msg['id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus pesan dari <?= addslashes($msg['name']) ?>?');">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Hapus Pesan"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteConfirmModal"
+                                        data-action="<?= url('/admin/messages/delete/' . $msg['id']) ?>"
+                                        data-title="Hapus Pesan Masuk"
+                                        data-name="Pesan dari <?= e($msg['name']) ?>">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>

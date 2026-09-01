@@ -95,24 +95,28 @@ class MemberController
             }
         }
 
+        // Activation code for the member website account (created on registration)
+        $activationCode = User::newActivationCode();
+
         $createdId = User::create([
-            'name'          => $name,
-            'phone'         => $phone ?: null,
-            'email'         => $email ?: null,
-            'membership_id' => $membershipId,
-            'start_date'    => $startDate ?: null,
-            'end_date'      => $endDate ?: null,
-            'notes'         => $notes ?: null,
-            'status'        => in_array($status, ['active', 'inactive']) ? $status : 'active',
+            'name'            => $name,
+            'phone'           => $phone ?: null,
+            'email'           => $email ?: null,
+            'activation_code' => $activationCode,
+            'membership_id'   => $membershipId,
+            'start_date'      => $startDate ?: null,
+            'end_date'        => $endDate ?: null,
+            'notes'           => $notes ?: null,
+            'status'          => in_array($status, ['active', 'inactive']) ? $status : 'active',
         ]);
 
         clear_old_input();
 
         if ($createdId) {
-            flash('success', 'Member "' . $name . '" berhasil didaftarkan.');
+            flash('success', 'Member "' . $name . '" berhasil didaftarkan. Kode aktivasi website: ' . $activationCode);
             redirect('/admin/members');
         } else {
-            flash('error', 'Gagal mendaftarkan member. Periksa kembali format data.');
+            flash('error', 'Gagal mendaftarkan member. Periksa kembali format data (kemungkinan email sudah terdaftar).');
             redirect('/admin/members/create');
         }
     }

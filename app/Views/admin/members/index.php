@@ -243,6 +243,19 @@
                                         </button>
                                     <?php endif; ?>
                                 </form>
+                                <?php if (empty($m['activation_code']) && !empty($m['activated_at'])): ?>
+                                    <div class="mt-1">
+                                        <span class="badge badge-active fw-normal py-1 px-2" style="font-size:0.68rem; letter-spacing:0.3px;">
+                                            <i class="fa-solid fa-user-lock me-1"></i> Website
+                                        </span>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="mt-1">
+                                        <a href="<?= url('/admin/members/show/' . $m['id']) ?>" class="badge badge-unread text-decoration-none fw-normal py-1 px-2" style="font-size:0.68rem; letter-spacing:0.3px;" title="Kode aktivasi belum digunakan member">
+                                            <i class="fa-solid fa-user-plus me-1"></i> Belum Aktivasi
+                                        </a>
+                                    </div>
+                                <?php endif; ?>
                             </td>
 
                             <td class="text-end">
@@ -253,12 +266,14 @@
                                     <a href="<?= url('/admin/members/edit/' . $m['id']) ?>" class="btn btn-sm btn-outline-warning" title="Edit Data">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
-                                    <form action="<?= url('/admin/members/delete/' . $m['id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus member <?= addslashes($m['name']) ?>?');">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Hapus Member"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteConfirmModal"
+                                        data-action="<?= url('/admin/members/delete/' . $m['id']) ?>"
+                                        data-title="Hapus Data Member"
+                                        data-name="Member <?= e($m['name']) ?>">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>

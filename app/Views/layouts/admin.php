@@ -16,15 +16,18 @@
 
     <style>
         :root {
-            --bg-body: #757678;
-            --bg-sidebar: #303031;
-            --bg-card: #9d9ea0;
-            --bg-card-hover: #86878c;
-            --border-color: rgba(255, 255, 255, 0.08);
+            --bg-body: #1e2024;
+            --bg-sidebar: #131518;
+            --bg-card: #282b30;
+            --bg-card-hover: #32363d;
+            --border-color: rgba(255, 255, 255, 0.1);
             --color-primary: #e63946;
+            --color-primary-hover: #d00000;
             --color-gold: #ffb703;
-            --text-main: #f1faee;
-            --text-muted: #d8d9da;
+            --text-main: #f8f9fa;
+            --text-muted: #adb5bd;
+            --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.25);
+            --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
         }
 
         body {
@@ -49,7 +52,7 @@
             bottom: 0;
             left: 0;
             z-index: 1000;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease;
         }
 
         .sidebar-brand {
@@ -97,7 +100,7 @@
             font-weight: 500;
             font-size: 0.95rem;
             margin-bottom: 0.25rem;
-            transition: all 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
         }
 
         .sidebar-link i {
@@ -108,19 +111,21 @@
 
         .sidebar-link:hover {
             color: #fff;
-            background-color: rgba(255, 255, 255, 0.05);
+            background-color: rgba(255, 255, 255, 0.07);
+            transform: translateX(3px);
         }
 
         .sidebar-link.active {
             color: #fff;
             background-color: var(--color-primary);
             font-weight: 600;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
         }
 
         .sidebar-footer {
             padding: 1rem 1.25rem;
             border-top: 1px solid var(--border-color);
-            background-color: rgba(0, 0, 0, 0.2);
+            background-color: rgba(0, 0, 0, 0.25);
         }
 
         /* Main Content Wrapper */
@@ -144,6 +149,7 @@
             position: sticky;
             top: 0;
             z-index: 999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         }
 
         .admin-content {
@@ -157,14 +163,26 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .card-custom:hover {
+            box-shadow: var(--shadow-card-hover);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
         }
 
         .table-dark-custom {
             --bs-table-bg: var(--bg-card);
             --bs-table-border-color: var(--border-color);
             color: var(--text-main);
-            border-radius: 8px;
-            overflow: hidden;
+            margin-bottom: 0;
         }
 
         .table-dark-custom th {
@@ -173,14 +191,23 @@
             font-size: 0.8rem;
             letter-spacing: 0.5px;
             color: var(--text-muted);
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.35);
             border-bottom: 2px solid var(--border-color);
             padding: 1rem;
+            white-space: nowrap;
         }
 
         .table-dark-custom td {
             padding: 1rem;
             vertical-align: middle;
+        }
+
+        .table-dark-custom tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        .table-dark-custom tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.04);
         }
 
         /* Badges & Buttons */
@@ -189,49 +216,84 @@
             border-color: var(--color-primary);
             color: #fff;
             font-weight: 600;
-            border-radius: 6px;
-            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            padding: 0.55rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
             transition: all 0.2s ease;
         }
 
         .btn-primary-custom:hover {
-            background-color: #d00000;
-            border-color: #d00000;
+            background-color: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
             color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(230, 57, 70, 0.45);
+        }
+
+        .btn-group .btn {
+            border-radius: 6px;
+            margin: 0 2px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-group .btn:hover {
+            transform: translateY(-1px);
         }
 
         .badge-active {
-            background-color: rgba(46, 196, 182, 0.15);
+            background-color: rgba(46, 196, 182, 0.18);
             color: #2ec4b6;
-            border: 1px solid rgba(46, 196, 182, 0.3);
+            border: 1px solid rgba(46, 196, 182, 0.4);
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         .badge-inactive {
-            background-color: rgba(230, 57, 70, 0.15);
-            color: #e63946;
-            border: 1px solid rgba(230, 57, 70, 0.3);
+            background-color: rgba(230, 57, 70, 0.18);
+            color: #ff6b6b;
+            border: 1px solid rgba(230, 57, 70, 0.4);
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         .badge-unread {
-            background-color: rgba(255, 183, 3, 0.15);
+            background-color: rgba(255, 183, 3, 0.18);
             color: #ffb703;
-            border: 1px solid rgba(255, 183, 3, 0.3);
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 600;
         }
 
         /* Form elements */
         .form-control-custom, .form-select-custom {
-            background-color: #111317;
+            background-color: #1a1c20;
             border: 1px solid var(--border-color);
             color: #fff;
             border-radius: 8px;
             padding: 0.65rem 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .form-control-custom:focus, .form-select-custom:focus {
-            background-color: #111317;
+            background-color: #1a1c20;
             border-color: var(--color-primary);
             color: #fff;
             box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+        }
+
+        .form-control-custom::placeholder {
+            color: #6c757d;
+        }
+
+        /* Modal styling */
+        .modal-custom .modal-content {
+            background-color: #23262b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
         }
 
         @media (max-width: 991px) {
@@ -272,6 +334,10 @@
                 <i class="fa-solid fa-id-card"></i>
                 <span>Membership</span>
             </a>
+            <a href="<?= url('/admin/trainers') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'trainers' ? 'active' : '' ?>">
+                <i class="fa-solid fa-person-chalkboard"></i>
+                <span>Layanan Trainer</span>
+            </a>
             <a href="<?= url('/admin/workouts') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'workouts' ? 'active' : '' ?>">
                 <i class="fa-solid fa-fire-flame-curved"></i>
                 <span>Workouts</span>
@@ -280,11 +346,6 @@
                 <i class="fa-solid fa-person-running"></i>
                 <span>Database Exercise</span>
             </a>
-            <a href="<?= url('/admin/gallery') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'gallery' ? 'active' : '' ?>">
-                <i class="fa-solid fa-images"></i>
-                <span>Galeri & Fasilitas</span>
-            </a>
-
             <div class="nav-section-title mt-3">Interaksi</div>
             <a href="<?= url('/admin/messages') ?>" class="sidebar-link <?= ($activeNav ?? '') === 'messages' ? 'active' : '' ?>">
                 <i class="fa-solid fa-envelope"></i>
@@ -349,7 +410,7 @@
                     $titleText = match ($type) {
                         'success' => 'Berhasil',
                         'error', 'danger' => 'Gagal / Kesalahan',
-                        'warning' => 'Perhatian',
+                        'warning' => 'Peringatan',
                         'info' => 'Informasi',
                         default => 'Notifikasi'
                     };
@@ -370,6 +431,38 @@
             <?php endforeach; ?>
         </div>
 
+        <!-- Centralized Delete Confirmation Bootstrap Modal -->
+        <div class="modal fade modal-custom" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content text-white">
+                    <div class="modal-header border-secondary border-opacity-50">
+                        <h5 class="modal-title d-flex align-items-center gap-2" id="deleteConfirmModalLabel">
+                            <i class="fa-solid fa-triangle-exclamation text-danger"></i> Konfirmasi Hapus
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body py-4">
+                        <p class="mb-2 text-light" id="deleteConfirmPrompt">Apakah Anda yakin ingin menghapus data berikut?</p>
+                        <div class="p-3 my-2 rounded-3 bg-black bg-opacity-50 border border-secondary border-opacity-50 fw-bold text-danger fs-6 text-break" id="deleteItemNameDisplay">
+                            <!-- Item name injected via JS -->
+                        </div>
+                        <small class="text-muted"><i class="fa-solid fa-circle-info me-1"></i> Tindakan ini bersifat permanen dan tidak dapat dibatalkan.</small>
+                    </div>
+                    <div class="modal-footer border-secondary border-opacity-50">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="fa-solid fa-xmark me-1"></i> Batal
+                        </button>
+                        <form id="deleteConfirmForm" method="POST" action="" class="d-inline">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="btn btn-danger" id="deleteConfirmSubmitBtn">
+                                <i class="fa-solid fa-trash-can me-1"></i> Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Content Body -->
         <main class="admin-content">
             <!-- Rendered Dynamic Content -->
@@ -380,14 +473,41 @@
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Toast Auto-init Script -->
+    <!-- Global Admin Scripts (Modal and Toasts) -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // Delete confirmation modal handler
+            const deleteModal = document.getElementById('deleteConfirmModal');
+            if (deleteModal) {
+                deleteModal.addEventListener('show.bs.modal', function (event) {
+                    const button = event.relatedTarget;
+                    if (!button) return;
+
+                    const action = button.getAttribute('data-action') || '';
+                    const name = button.getAttribute('data-name') || 'Item ini';
+                    const title = button.getAttribute('data-title') || 'Konfirmasi Hapus';
+
+                    const modalTitle = deleteModal.querySelector('#deleteConfirmModalLabel');
+                    const itemNameDisplay = deleteModal.querySelector('#deleteItemNameDisplay');
+                    const form = deleteModal.querySelector('#deleteConfirmForm');
+
+                    if (modalTitle) {
+                        modalTitle.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-danger me-2"></i>' + title;
+                    }
+                    if (itemNameDisplay) {
+                        itemNameDisplay.textContent = name;
+                    }
+                    if (form && action) {
+                        form.action = action;
+                    }
+                });
+            }
+
+            // Centralized Bootstrap Toast auto-init
             const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-            toastElList.map(function (toastEl) {
-                const toast = new bootstrap.Toast(toastEl, { delay: 4500 });
+            toastElList.forEach(function (toastEl) {
+                const toast = new bootstrap.Toast(toastEl, { delay: 4500, autohide: true });
                 toast.show();
-                return toast;
             });
         });
     </script>

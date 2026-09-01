@@ -7,6 +7,7 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 use App\Core\Router;
 use App\Middleware\AuthMiddleware;
+use App\Middleware\MemberMiddleware;
 use App\Controllers\HomeController;
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\DashboardController;
@@ -14,8 +15,10 @@ use App\Controllers\Admin\MemberController;
 use App\Controllers\Admin\MembershipController;
 use App\Controllers\Admin\WorkoutController;
 use App\Controllers\Admin\ExerciseController;
-use App\Controllers\Admin\GalleryController;
 use App\Controllers\Admin\MessageController;
+use App\Controllers\Admin\TrainerController;
+use App\Controllers\Member\AuthController as MemberAuthController;
+use App\Controllers\Member\DashboardController as MemberDashboardController;
 
 // 2. Initialize Router
 $router = new Router();
@@ -75,18 +78,34 @@ $router->get('/admin/workouts/edit/{id}', [WorkoutController::class, 'edit'], [A
 $router->post('/admin/workouts/edit/{id}', [WorkoutController::class, 'update'], [AuthMiddleware::class]);
 $router->post('/admin/workouts/delete/{id}', [WorkoutController::class, 'destroy'], [AuthMiddleware::class]);
 
-// Gallery CRUD
-$router->get('/admin/gallery', [GalleryController::class, 'index'], [AuthMiddleware::class]);
-$router->get('/admin/gallery/create', [GalleryController::class, 'create'], [AuthMiddleware::class]);
-$router->post('/admin/gallery/create', [GalleryController::class, 'store'], [AuthMiddleware::class]);
-$router->get('/admin/gallery/edit/{id}', [GalleryController::class, 'edit'], [AuthMiddleware::class]);
-$router->post('/admin/gallery/edit/{id}', [GalleryController::class, 'update'], [AuthMiddleware::class]);
-$router->post('/admin/gallery/delete/{id}', [GalleryController::class, 'destroy'], [AuthMiddleware::class]);
+// Trainer Services CRUD (Non-Membership)
+$router->get('/admin/trainers', [TrainerController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/admin/trainers/create', [TrainerController::class, 'create'], [AuthMiddleware::class]);
+$router->post('/admin/trainers/create', [TrainerController::class, 'store'], [AuthMiddleware::class]);
+$router->get('/admin/trainers/edit/{id}', [TrainerController::class, 'edit'], [AuthMiddleware::class]);
+$router->post('/admin/trainers/edit/{id}', [TrainerController::class, 'update'], [AuthMiddleware::class]);
+$router->post('/admin/trainers/delete/{id}', [TrainerController::class, 'destroy'], [AuthMiddleware::class]);
 
 // Messages (Inbox)
 $router->get('/admin/messages', [MessageController::class, 'index'], [AuthMiddleware::class]);
 $router->get('/admin/messages/view/{id}', [MessageController::class, 'view'], [AuthMiddleware::class]);
 $router->post('/admin/messages/delete/{id}', [MessageController::class, 'destroy'], [AuthMiddleware::class]);
+
+// ═══════════════════════════════════════════════════════════════
+// MEMBER AUTHENTICATION ROUTES
+// ═══════════════════════════════════════════════════════════════
+$router->get('/member/login', [MemberAuthController::class, 'showLoginForm']);
+$router->post('/member/login', [MemberAuthController::class, 'login']);
+$router->get('/member/logout', [MemberAuthController::class, 'logout']);
+$router->post('/member/logout', [MemberAuthController::class, 'logout']);
+$router->get('/member/activate', [MemberAuthController::class, 'showActivateForm']);
+$router->post('/member/activate', [MemberAuthController::class, 'activate']);
+
+// ═══════════════════════════════════════════════════════════════
+// PROTECTED MEMBER ROUTES (MemberMiddleware)
+// ═══════════════════════════════════════════════════════════════
+$router->get('/member', [MemberDashboardController::class, 'index'], [MemberMiddleware::class]);
+$router->get('/member/dashboard', [MemberDashboardController::class, 'index'], [MemberMiddleware::class]);
 
 // 3. Dispatch Request
 $router->dispatch();

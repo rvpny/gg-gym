@@ -61,12 +61,14 @@
                                     <a href="<?= url('/admin/memberships/edit/' . $item['id']) ?>" class="btn btn-sm btn-outline-warning" title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
-                                    <form action="<?= url('/admin/memberships/delete/' . $item['id']) ?>" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus paket <?= addslashes($item['name']) ?>?');">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="fa-solid fa-trash-can"></i>
-                                        </button>
-                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" title="Hapus Paket"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteConfirmModal"
+                                        data-action="<?= url('/admin/memberships/delete/' . $item['id']) ?>"
+                                        data-title="Hapus Paket Membership"
+                                        data-name="Paket <?= e($item['name']) ?>">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
                                 </div>
                             </td>
                         </tr>

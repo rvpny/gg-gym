@@ -7,6 +7,13 @@ if (str_starts_with($cleanPhone, '0')) {
 } else {
     $waUrl = $cleanPhone ? 'https://wa.me/' . $cleanPhone : null;
 }
+
+$isActivated = !empty($member['activated_at']) || empty($member['activation_code']);
+$activateUrl = url('/member/activate');
+$waActivateText = rawurlencode(
+    "Halo {$member['name']}, akun Anda sudah terdaftar di Guntur Geni Gym. "
+    . "Aktivasi akun website Anda di {$activateUrl} — kode aktivasi: {$member['activation_code']}."
+);
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -84,6 +91,44 @@ if (str_starts_with($cleanPhone, '0')) {
                     <span class="text-white"><?= $member['updated_at'] ? date('d F Y, H:i', strtotime($member['updated_at'])) : '-' ?></span>
                 </div>
             </div>
+        </div>
+
+        <div class="card-custom mt-4 p-3">
+            <h6 class="text-muted text-uppercase small fw-bold mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <i class="fa-solid fa-user-lock me-1 text-info"></i> Aksi Aktivasi Akun Website
+            </h6>
+
+            <?php if ($isActivated): ?>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge badge-active py-1 px-3">
+                        <i class="fa-solid fa-circle-check me-1"></i> Akun Website Aktif
+                    </span>
+                    <small class="text-muted">
+                        <?= $member['activated_at'] ? 'Diaktivasi: ' . date('d F Y, H:i', strtotime($member['activated_at'])) : '' ?>
+                    </small>
+                </div>
+                <p class="text-muted small mt-3 mb-0">
+                    Member dapat login melalui halaman <a href="<?= $activateUrl ?>" target="_blank" class="text-info">Login Member</a> menggunakan email / No. WhatsApp yang terdaftar.
+                </p>
+            <?php else: ?>
+                <p class="text-muted small">Bagikan kode aktivasi kepada member (via WhatsApp) agar dapat membuat password dan login ke area member.</p>
+                <div class="p-2 bg-black bg-opacity-50 rounded-3 border border-secondary border-opacity-50 d-flex align-items-center justify-content-between mb-3">
+                    <code class="text-warning fw-bold fs-6" style="letter-spacing: 3px;" id="activationCode"><?= e($member['activation_code']) ?></code>
+                    <button type="button" class="btn btn-sm btn-outline-light" id="copyActivationCode" title="Salin kode">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <div class="d-grid gap-2">
+                    <?php if ($waUrl): ?>
+                        <a href="<?= $waUrl ?>?text=<?= $waActivateText ?>" target="_blank" class="btn btn-success btn-sm">
+                            <i class="fa-brands fa-whatsapp me-1"></i> Kirim Kode via WhatsApp
+                        </a>
+                    <?php endif; ?>
+                    <a href="<?= $activateUrl ?>" target="_blank" class="btn btn-outline-info btn-sm">
+                        <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Halaman Aktivasi Member
+                    </a>
+                </div>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -179,3 +224,19 @@ if (str_starts_with($cleanPhone, '0')) {
         </div>
     </div>
 </div>
+
+<?php if (!$isActivated): ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const copyBtn = document.getElementById('copyActivationCode');
+        if (!copyBtn) return;
+        copyBtn.addEventListener('click', function () {
+            navigator.clipboard.writeText(document.getElementById('activationCode').textContent.trim()).then(function () {
+                const icon = copyBtn.querySelector('i');
+                icon.className = 'fa-solid fa-check text-success';
+                setTimeout(function () { icon.className = 'fa-regular fa-copy'; }, 1500);
+            });
+        });
+    });
+</script>
+<?php endif; ?>

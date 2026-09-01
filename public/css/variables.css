@@ -4,67 +4,67 @@
    ========================================================================== */
 
 :root {
-  /* ── Tactical Color Palette ─────────────────────────────────────────── */
-  --bg-primary:            #0e0e0e;        /* Pure Deep Black */
-  --bg-surface:            #161616;        /* Raised Surface */
-  --bg-surface-elevated:   #1f1f1f;        /* Cards / Panels */
-  --bg-card:               rgba(22, 22, 22, 0.95);
+  /* ── Athletic Tactical Color Palette ───────────────────────────────── */
+  --bg-primary:            #0c0d10;        /* Deep Athletic Matte Black */
+  --bg-surface:            #13161b;        /* Secondary Dark Surface */
+  --bg-surface-elevated:   #1a1e26;        /* Panels & Focus Blocks */
+  --bg-card:               #161920;
 
-  --border-subtle:         rgba(255, 255, 255, 0.08);
-  --border-medium:         rgba(255, 255, 255, 0.14);
-  --border-active:         #c62828;        /* Tactical Red Border */
+  --border-subtle:         rgba(255, 255, 255, 0.09);
+  --border-medium:         rgba(255, 255, 255, 0.16);
+  --border-active:         #dc2626;        /* Tactical Red Border */
 
-  /* ── Primary Accent: Tactical Red ───────────────────────────────────── */
-  --primary-400:           #ef5350;
-  --primary-500:           #e53935;        /* Main Red */
-  --primary-600:           #c62828;
-  --primary-700:           #b71c1c;
-  --primary-glow:          rgba(229, 57, 53, 0.25);
-  --primary-glow-strong:   rgba(229, 57, 53, 0.45);
+  /* ── Primary Accent: Athletic Red ───────────────────────────────────── */
+  --primary-400:           #f87171;
+  --primary-500:           #dc2626;        /* Bold Athletic Red */
+  --primary-600:           #b91c1c;
+  --primary-700:           #991b1b;
+  --primary-glow:          rgba(220, 38, 38, 0.15);
+  --primary-glow-strong:   rgba(220, 38, 38, 0.3);
 
-  /* ── Secondary Accent: Tactical Amber/Yellow ─────────────────────────── */
-  --secondary-400:         #ffee58;
-  --secondary-500:         #fdd835;        /* Main Yellow */
-  --secondary-600:         #f9a825;
-  --secondary-glow:        rgba(253, 216, 53, 0.2);
+  /* ── Secondary Accent: Tactical Amber/Gold ──────────────────────────── */
+  --secondary-400:         #fbbf24;
+  --secondary-500:         #f59e0b;        /* Clean Amber */
+  --secondary-600:         #d97706;
+  --secondary-glow:        rgba(245, 158, 11, 0.15);
 
   /* ── Text Colors ─────────────────────────────────────────────────────── */
-  --text-main:             #f0f0f0;        /* Off-white */
-  --text-secondary:        #c8c8c8;
-  --text-muted:            #888888;
-  --text-dim:              #555555;
-  --text-inverse:          #0e0e0e;
+  --text-main:             #f1f3f7;        /* Clean Off-White */
+  --text-secondary:        #cbd3e1;
+  --text-muted:            #94a1b2;
+  --text-dim:              #64748b;
+  --text-inverse:          #0c0d10;
 
   /* ── Typography ─────────────────────────────────────────────────────── */
   --font-heading: 'Barlow Condensed', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* ── Spacing ─────────────────────────────────────────────────────────── */
-  --section-padding-y:    96px;
+  --section-padding-y:    88px;
   --container-max:        1200px;
 
-  /* ── Radius — Sharp / Tactical ─────────────────────────────────────── */
-  --radius-xs:  2px;
-  --radius-sm:  4px;
-  --radius-md:  6px;
-  --radius-lg:  10px;
+  /* ── Radius — Crisp, Angular / Tactical ─────────────────────────────── */
+  --radius-xs:  3px;
+  --radius-sm:  5px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
   --radius-full: 999px;
 
   /* ── Transitions ─────────────────────────────────────────────────────── */
-  --transition-fast:   0.18s ease;
-  --transition-smooth: 0.32s ease;
+  --transition-fast:   0.16s ease;
+  --transition-smooth: 0.28s ease;
 
-  /* ── Shadows & Glows ─────────────────────────────────────────────────── */
-  --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.6);
-  --shadow-md:       0 8px 24px rgba(0, 0, 0, 0.75);
-  --shadow-lg:       0 16px 48px rgba(0, 0, 0, 0.85);
-  --shadow-glow:     0 0 24px rgba(229, 57, 53, 0.3);
-  --shadow-glow-lg:  0 0 48px rgba(229, 57, 53, 0.2);
+  /* ── Shadows & Depth ─────────────────────────────────────────────────── */
+  --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md:       0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg:       0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-glow:     0 4px 20px rgba(220, 38, 38, 0.18);
+  --shadow-glow-lg:  0 8px 32px rgba(220, 38, 38, 0.22);
 
   /* ── Gradients ───────────────────────────────────────────────────────── */
-  --gradient-red:    linear-gradient(135deg, #e53935 0%, #c62828 100%);
-  --gradient-dark:   linear-gradient(180deg, #0e0e0e 0%, #1a0a0a 100%);
-  --gradient-surface: linear-gradient(145deg, #1a1a1a 0%, #141414 100%);
+  --gradient-red:    linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  --gradient-dark:   linear-gradient(180deg, #0c0d10 0%, #151820 100%);
+  --gradient-surface: linear-gradient(145deg, #181b22 0%, #13151b 100%);
 
   /* ── Header Height ───────────────────────────────────────────────────── */
   --header-height: 72px;

@@ -39,11 +39,12 @@
        style="background: rgba(10,10,10,0.82);">
     <div class="container">
       <!-- Brand / Logo -->
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
-        <div class="logo-icon-wrap">
-          <svg viewBox="0 0 24 24"><path d="M11 15H6L13 1V9H18L11 23V15Z"/></svg>
+      <a class="navbar-brand d-flex align-items-center gap-3" href="#home">
+        <img src="<?= asset('assets/images/logo.webp') ?>" alt="Logo Guntur Geni Gym" class="brand-logo-img" width="42" height="42">
+        <div class="brand-text-block">
+          <span class="brand-title-main">GUNTUR<span>GENI</span></span>
+          <span class="brand-subtitle-tag">GYM &bull; MAGELANG</span>
         </div>
-        <span>GUNTUR<span class="text-flame">GENI</span></span>
       </a>
 
       <!-- Hamburger -->
@@ -59,11 +60,17 @@
           <li class="nav-item"><a class="nav-link px-3" href="#home">Beranda</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#about">Tentang</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#programs">Program</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#trainers">Trainer</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#gallery">Galeri</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#pricing">Membership</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#location">Lokasi</a></li>
           <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-            <a href="#pricing" class="btn btn-primary px-4 py-2 fw-bold">
+            <a href="<?= url('/member/login') ?>" class="btn btn-outline-light px-4 py-2 fw-bold me-lg-2 d-block">
+              <i class="fa-solid fa-user-lock me-1"></i> Member Login
+            </a>
+          </li>
+          <li class="nav-item ms-lg-0 mt-2 mt-lg-0">
+            <a href="#pricing" class="btn btn-primary px-4 py-2 fw-bold d-block">
               Daftar Sekarang
             </a>
           </li>
@@ -119,17 +126,15 @@
               <div class="hero-stat-num">
                 <span class="counter" data-target="3" data-suffix="+">3+</span>
               </div>
-              <div class="hero-stat-label">Trainer Pro</div>
-            </div>
-            <div class="hero-stat-item">
-              <div class="hero-stat-num">
-                <span class="counter" data-target="64" data-suffix="">64</span>
-              </div>
-              <div class="hero-stat-label">Tahun Beroperasi</div>
+              <div class="hero-stat-label">Trainer Berpengalaman</div>
             </div>
             <div class="hero-stat-item">
               <div class="hero-stat-num">07:00</div>
-              <div class="hero-stat-label">Buka Setiap Hari</div>
+              <div class="hero-stat-label">Buka Senin &ndash; Sabtu</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hero-stat-num" style="font-size: 1.6rem; line-height: 1.2;">GELANGAN</div>
+              <div class="hero-stat-label">Magelang Tengah</div>
             </div>
           </div>
         </div>
@@ -144,16 +149,19 @@
         <div class="row align-items-center g-5">
           <div class="col-lg-5 fade-up">
             <div class="about-image-frame">
-              <img src="<?= asset('assets/images/about_gym.jpg') ?>"
-                   alt="Interior Guntur Geni Gym Magelang"
-                   loading="lazy">
+              <img src="<?= asset('assets/images/about.webp') ?>"
+                   alt="Suasana Latihan di Guntur Geni Gym Magelang"
+                   class="w-100 h-100 object-fit-cover"
+                   loading="lazy"
+                   width="540"
+                   height="460">
               <div class="about-float-badge">
                 <div class="about-float-icon">
-                  <svg viewBox="0 0 24 24"><path d="M11 15H6L13 1V9H18L11 23V15Z"/></svg>
+                  <i class="fa-solid fa-dumbbell text-white"></i>
                 </div>
                 <div>
-                  <div class="about-float-num">50<span class="text-flame">+</span></div>
-                  <div class="about-float-label">Member Aktif</div>
+                  <div class="about-float-num">100<span class="text-flame">%</span></div>
+                  <div class="about-float-label">Fokus &amp; Terarah</div>
                 </div>
               </div>
             </div>
@@ -305,44 +313,30 @@
         </div>
 
         <div class="fade-up">
-          <div id="gymCarousel" class="carousel slide gallery-carousel rounded overflow-hidden shadow-lg"
+          <div id="gymCarousel" class="carousel slide gallery-carousel rounded-3 overflow-hidden shadow-lg border border-secondary border-opacity-25"
                data-bs-ride="carousel">
             <div class="carousel-inner">
-              <?php if (!empty($gallery)): ?>
-                <?php foreach ($gallery as $idx => $g): ?>
-                  <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>" data-bs-interval="4500">
-                    <img src="<?= asset($g['image']) ?>" class="d-block w-100" alt="<?= e($g['title'] ?? 'Fasilitas Gym') ?>" onerror="this.src='<?= asset('assets/images/about_gym.jpg') ?>'">
-                    <?php if (!empty($g['title']) || !empty($g['description'])): ?>
-                      <div class="carousel-caption">
-                        <h5><?= e($g['title'] ?? '') ?></h5>
-                        <p><?= e($g['description'] ?? '') ?></p>
-                      </div>
-                    <?php endif; ?>
-                  </div>
-                <?php endforeach; ?>
-              <?php else: ?>
-                <div class="carousel-item active" data-bs-interval="4500">
-                  <img src="<?= asset('assets/images/facility_1.jpg') ?>" class="d-block w-100" alt="Area Beban Bebas">
-                  <div class="carousel-caption">
-                    <h5>Area Beban Bebas</h5>
-                    <p>Dumbbell & Barbell lengkap untuk latihan kekuatan optimal.</p>
-                  </div>
+              <div class="carousel-item active" data-bs-interval="4500">
+                <img src="<?= asset('assets/images/facility.webp') ?>" class="d-block w-100" alt="Area Peralatan & Beban Guntur Geni Gym" loading="lazy">
+                <div class="carousel-caption">
+                  <h5 class="fw-bold text-uppercase">Area Beban &amp; Mesin Komersial</h5>
+                  <p>Peralatan lengkap dan terawat untuk program pembentukan fisik dan kekuatan maksimal.</p>
                 </div>
-                <div class="carousel-item" data-bs-interval="4500">
-                  <img src="<?= asset('assets/images/about_gym.jpg') ?>" class="d-block w-100" alt="Suasana Latihan">
-                  <div class="carousel-caption">
-                    <h5>Atmosfer Intensif</h5>
-                    <p>Lingkungan yang mendukung fokus dan disiplin tinggi.</p>
-                  </div>
+              </div>
+              <div class="carousel-item" data-bs-interval="4500">
+                <img src="<?= asset('assets/images/about.webp') ?>" class="d-block w-100" alt="Suasana Latihan Disiplin" loading="lazy">
+                <div class="carousel-caption">
+                  <h5 class="fw-bold text-uppercase">Atmosfer Latihan Intensif</h5>
+                  <p>Lingkungan latihan kondusif dengan pendampingan instruktur yang fokus dan disiplin.</p>
                 </div>
-                <div class="carousel-item" data-bs-interval="4500">
-                  <img src="<?= asset('assets/images/hero_bg.jpg') ?>" class="d-block w-100" alt="Interior Gym">
-                  <div class="carousel-caption">
-                    <h5>Fasilitas Premium</h5>
-                    <p>Desain industrial yang memacu adrenalin setiap sesi latihan.</p>
-                  </div>
+              </div>
+              <div class="carousel-item" data-bs-interval="4500">
+                <img src="<?= asset('assets/images/hero.webp') ?>" class="d-block w-100" alt="Fasilitas Pusat Kebugaran Guntur Geni" loading="lazy">
+                <div class="carousel-caption">
+                  <h5 class="fw-bold text-uppercase">Fasilitas Standar Atlet</h5>
+                  <p>Zonasi latihan terstruktur untuk pemula hingga penggiat fitness berpengalaman.</p>
                 </div>
-              <?php endif; ?>
+              </div>
             </div>
 
             <button class="carousel-control-prev" type="button" data-bs-target="#gymCarousel" data-bs-slide="prev">
@@ -427,7 +421,78 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         7. TESTIMONIALS
+         7. TRAINER SERVICE (NON-MEMBERSHIP)
+         ═══════════════════════════════════════════════════════════════ -->
+    <section id="trainers" class="trainers-section py-5">
+      <div class="container py-5">
+        <div class="row justify-content-center mb-5 text-center">
+          <div class="col-lg-7 fade-up">
+            <div class="section-label justify-content-center">Layanan Personal Trainer</div>
+            <h2 class="section-title">PENDAMPINGAN<br><span class="text-flame">TRAINER PROFESIONAL</span></h2>
+            <p class="section-desc mx-auto">
+              Layanan privat non-membership. Panduan form gerak, teknik angkat beban yang aman, dan pendisiplinan program intensif bersama instruktur berpengalaman.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4 justify-content-center align-items-stretch">
+          <?php if (!empty($trainers)): ?>
+            <?php foreach ($trainers as $t): ?>
+              <?php
+                $waPhone = '085866330781';
+                $waPhoneFormatted = '6285866330781';
+                $trainerName = $t['name'] ?? 'Trainer';
+                $waMessage = "Halo Admin Guntur Geni Gym, saya ingin Sewa Trainer " . $trainerName . " (Rp20.000 / 4 pertemuan). Mohon info jadwal dan pendaftarannya.";
+                $waUrl = "https://wa.me/" . $waPhoneFormatted . "?text=" . rawurlencode($waMessage);
+                $trainerPhoto = !empty($t['photo']) ? $t['photo'] : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+              ?>
+              <div class="col-md-6 col-lg-4 fade-up">
+                <div class="card h-100 border-0 rounded-4 overflow-hidden shadow-lg position-relative d-flex flex-column justify-content-between trainer-card">
+                  <div>
+                    <div class="trainer-img-wrap">
+                      <img src="<?= e($trainerPhoto) ?>" alt="<?= e($trainerName) ?>" class="w-100 h-100 object-fit-cover" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'">
+                      <div class="trainer-img-overlay">
+                        <span class="badge bg-danger text-uppercase px-2 py-1 fw-bold trainer-badge">
+                          <?= e($t['specialization'] ?? 'Pendampingan Trainer') ?>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="p-4">
+                      <h4 class="fw-bold text-white mb-2"><?= e($trainerName) ?></h4>
+                      <p class="text-muted small mb-3 trainer-desc">
+                        <?= e($t['description'] ?? 'Pendampingan teknik latihan intensif, evaluasi repetisi, dan motivasi target fisik optimal.') ?>
+                      </p>
+                      <div class="p-3 rounded-3 bg-black bg-opacity-40 border border-secondary border-opacity-25 mb-4">
+                        <small class="text-muted d-block text-uppercase fw-bold trainer-tarif-label">Tarif Sewa</small>
+                        <div class="d-flex align-items-baseline gap-2 mt-1">
+                          <span class="fs-4 fw-bold text-warning font-monospace">Rp <?= number_format((float) ($t['price'] ?? 20000), 0, ',', '.') ?></span>
+                          <span class="text-muted small">/ <?= e($t['price_detail'] ?? '4 pertemuan') ?></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-4 pt-0">
+                    <a href="<?= $waUrl ?>" target="_blank" rel="noopener noreferrer" class="btn btn-danger w-100 py-3 fw-bold rounded-3 d-flex align-items-center justify-content-center gap-2 shadow-sm">
+                      <i class="fa-brands fa-whatsapp fs-5"></i> Sewa Trainer
+                    </a>
+                  </div>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <div class="col-12 text-center py-5 fade-up">
+              <div class="p-4 rounded border border-secondary border-opacity-25 d-inline-block bg-dark bg-opacity-50">
+                <i class="fa-solid fa-person-chalkboard text-muted fs-3 d-block mb-2"></i>
+                <p class="text-muted mb-0">Layanan trainer sedang dalam pembaruan jadwal.</p>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         8. TESTIMONIALS
          ═══════════════════════════════════════════════════════════════ -->
     <section id="testimonials" class="testimonials-section py-5">
       <div class="container py-5">
@@ -521,6 +586,19 @@
               </div>
             </div>
 
+            <div class="ratio ratio-16x9 rounded-4 overflow-hidden mt-4" style="border: 1px solid rgba(255,255,255,0.12);">
+              <iframe
+                src="https://www.google.com/maps?q=-7.4711842,110.2221789&z=16&output=embed"
+                width="600"
+                height="450"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Map Lokasi Guntur Geni Fitness Center"
+              ></iframe>
+            </div>
+
             <a href="https://share.google/h8ZCGQ0nk6QjNFDZx" target="_blank" rel="noopener" class="btn btn-warning btn-lg px-5 fw-bold mt-2" id="btn-maps">
               BUKA DI GOOGLE MAPS
             </a>
@@ -605,6 +683,7 @@
             <a class="footer-link" href="#home">Beranda</a>
             <a class="footer-link" href="#about">Tentang Kami</a>
             <a class="footer-link" href="#programs">Program Latihan</a>
+            <a class="footer-link" href="#trainers">Layanan Trainer</a>
             <a class="footer-link" href="#pricing">Membership</a>
             <a class="footer-link" href="#gallery">Galeri</a>
             <a class="footer-link" href="#location">Lokasi</a>
