@@ -387,4 +387,59 @@ class User
         }
         return $digits;
     }
+
+    /**
+     * Check if member has an active (non-expired) membership
+     */
+    public static function isMembershipActive(int $userId): bool
+    {
+        $member = self::find($userId);
+        if (!$member) return false;
+        if (empty($member['membership_id'])) return false;
+        if (!empty($member['is_expired'])) return false;
+        return true;
+    }
+
+    /**
+     * Update workout streak based on last activity date
+     */
+    public static function updateStreak(int $userId): bool
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare('SELECT streak_count, last_workout_date FROM users WHERE id = ?');
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+
+        if (!$user) return false;
+
+        $today = date('Y-m-d');
+        $lastDate = $user['last_workout_date'];
+        $streak = (int) $user['streak_count'];
+
+        if ($lastDate === $today) {
+            return true;
+        }
+
+        if ($lastDate === null) {
+            $streak = 1;
+        } elseif ($lastDate === date('Y-m-d', strtotime('-1 day'))) {
+            $streak += 1;
+        } else {
+            $streak = 1;
+        }
+
+        $update = $pdo->prepare('UPDATE users SET streak_count = ?, last_workout_date = ?, updated_at = NOW() WHERE id = ?');
+        return $update->execute([$streak, $today, $userId]);
+    }
+
+    /**
+     * Get member data with computed membership expiry check
+     */
+    public static function isExpired(int $userId): bool
+    {
+        $member = self::find($userId);
+        if (!$member) return true;
+        if (empty($member['membership_id'])) return true;
+        return !empty($member['is_expired']);
+    }
 }

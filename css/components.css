@@ -36,7 +36,7 @@
   background: var(--gradient-red);
   border: none;
   color: #fff;
-  box-shadow: 0 4px 16px rgba(229, 57, 53, 0.25);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.25);
 }
 .btn-primary:hover,
 .btn-primary:focus {
@@ -247,7 +247,7 @@
 .carousel-control-next {
   width: 48px;
   height: 48px;
-  background: rgba(229, 57, 53, 0.8);
+  background: rgba(220, 38, 38, 0.8);
   border-radius: var(--radius-sm);
   top: 50%;
   transform: translateY(-50%);
@@ -423,7 +423,7 @@
   aspect-ratio: 1 / 1;
   display: inline-block;
   margin-bottom: 12px;
-  filter: drop-shadow(0 4px 12px rgba(229, 57, 53, 0.3));
+  filter: drop-shadow(0 4px 12px rgba(220, 38, 38, 0.3));
 }
 
 /* ── Tactical Tag / Pill ─────────────────────────────────────────────────── */
@@ -432,7 +432,7 @@
   align-items: center;
   gap: 8px;
   padding: 5px 14px;
-  background: rgba(229, 57, 53, 0.1);
+  background: rgba(220, 38, 38, 0.1);
   border: 1px solid var(--primary-500);
   border-radius: var(--radius-xs);
   color: var(--primary-400);
@@ -539,7 +539,7 @@
 .program-icon-box {
   width: 54px;
   height: 54px;
-  background: rgba(229, 57, 53, 0.08);
+  background: rgba(220, 38, 38, 0.08);
   border: 1px solid var(--border-active);
   border-radius: var(--radius-md);
   display: flex;
@@ -551,7 +551,7 @@
 }
 
 .card:hover .program-icon-box {
-  background: rgba(229, 57, 53, 0.16);
+  background: rgba(220, 38, 38, 0.16);
   box-shadow: 0 0 20px var(--primary-glow);
 }
 
@@ -613,7 +613,7 @@
 .info-icon {
   width: 42px;
   height: 42px;
-  background: rgba(229, 57, 53, 0.08);
+  background: rgba(220, 38, 38, 0.08);
   border: 1px solid var(--border-active);
   border-radius: var(--radius-sm);
   display: flex;

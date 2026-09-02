@@ -19,6 +19,7 @@ use App\Controllers\Admin\MessageController;
 use App\Controllers\Admin\TrainerController;
 use App\Controllers\Member\AuthController as MemberAuthController;
 use App\Controllers\Member\DashboardController as MemberDashboardController;
+use App\Controllers\Member\WorkoutController as MemberWorkoutController;
 
 // 2. Initialize Router
 $router = new Router();
@@ -106,6 +107,13 @@ $router->post('/member/activate', [MemberAuthController::class, 'activate']);
 // ═══════════════════════════════════════════════════════════════
 $router->get('/member', [MemberDashboardController::class, 'index'], [MemberMiddleware::class]);
 $router->get('/member/dashboard', [MemberDashboardController::class, 'index'], [MemberMiddleware::class]);
+
+// Member Workout & Progress Routes
+$router->get('/member/workouts', [MemberWorkoutController::class, 'index'], [MemberMiddleware::class]);
+$router->get('/member/workouts/{id}', [MemberWorkoutController::class, 'show'], [MemberMiddleware::class]);
+$router->post('/member/workouts/{id}/start', [MemberWorkoutController::class, 'start'], [MemberMiddleware::class]);
+$router->post('/member/exercises/{id}/complete', [MemberWorkoutController::class, 'complete'], [MemberMiddleware::class]);
+$router->get('/member/stats', [MemberWorkoutController::class, 'stats'], [MemberMiddleware::class]);
 
 // 3. Dispatch Request
 $router->dispatch();

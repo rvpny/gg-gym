@@ -43,21 +43,21 @@
   --section-padding-y:    88px;
   --container-max:        1200px;
 
-  /* ── Radius — Crisp, Angular / Tactical ─────────────────────────────── */
-  --radius-xs:  3px;
-  --radius-sm:  5px;
-  --radius-md:  8px;
-  --radius-lg:  12px;
-  --radius-full: 999px;
+  /* ── Radius — Cinematic scale: 2/4/8, red reserved ───────────────────── */
+  --radius-xs:  2px;   /* tags, badges (Red Cinema 2px)  */
+  --radius-sm:  4px;   /* cards, inputs, buttons (4px)   */
+  --radius-md:  8px;   /* modals, hover-cards (8px)       */
+  --radius-lg:  12px;  /* large panels                     */
+  --radius-full: 999px;/* avatars, progress only          */
 
   /* ── Transitions ─────────────────────────────────────────────────────── */
   --transition-fast:   0.16s ease;
   --transition-smooth: 0.28s ease;
 
-  /* ── Shadows & Depth ─────────────────────────────────────────────────── */
+  /* ── Shadows & Depth — cinematic, neutral (red glow reserved) ────────── */
   --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md:       0 8px 24px rgba(0, 0, 0, 0.55);
-  --shadow-lg:       0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-md:       0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-lg:       0 16px 64px rgba(0, 0, 0, 0.8);
   --shadow-glow:     0 4px 20px rgba(220, 38, 38, 0.18);
   --shadow-glow-lg:  0 8px 32px rgba(220, 38, 38, 0.22);
 

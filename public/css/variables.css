@@ -4,11 +4,16 @@
    ========================================================================== */
 
 :root {
-  /* ── Athletic Tactical Color Palette ───────────────────────────────── */
-  --bg-primary:            #0c0d10;        /* Deep Athletic Matte Black */
-  --bg-surface:            #13161b;        /* Secondary Dark Surface */
-  --bg-surface-elevated:   #1a1e26;        /* Panels & Focus Blocks */
-  --bg-card:               #161920;
+  /* ── Athletic Tactical Color Palette (Green Deck surface-elevation) ── */
+  /* Elevation is communicated by SURFACE BRIGHTNESS, not shadows.        */
+  /* Level 0 (bg) < Level 1 (surface) < Level 2 (raised) < Level 3 (high).*/
+  --bg-primary:            #0c0d10;        /* Level 0 — Deep Matte Black  */
+  --bg-level-1:            #14171e;        /* Level 1 — Cards, panels     */
+  --bg-level-2:            #1b2029;        /* Level 2 — Hover, dropdowns  */
+  --bg-level-3:            #232a35;        /* Level 3 — Modals, overlays  */
+  --bg-surface:            #14171e;        /* Level 1 alias               */
+  --bg-surface-elevated:   #1b2029;        /* Level 2 alias               */
+  --bg-card:               #1b2029;        /* raised cards                */
 
   --border-subtle:         rgba(255, 255, 255, 0.09);
   --border-medium:         rgba(255, 255, 255, 0.16);
@@ -43,21 +48,21 @@
   --section-padding-y:    88px;
   --container-max:        1200px;
 
-  /* ── Radius — Crisp, Angular / Tactical ─────────────────────────────── */
-  --radius-xs:  3px;
-  --radius-sm:  5px;
-  --radius-md:  8px;
-  --radius-lg:  12px;
-  --radius-full: 999px;
+  /* ── Radius — Cinematic scale: 2/4/8, red reserved ───────────────────── */
+  --radius-xs:  2px;   /* tags, badges                       */
+  --radius-sm:  4px;   /* cards, inputs, buttons             */
+  --radius-md:  8px;   /* modals, hover-cards                */
+  --radius-lg:  12px;  /* large panels                       */
+  --radius-full: 999px;/* avatars, progress only             */
 
   /* ── Transitions ─────────────────────────────────────────────────────── */
   --transition-fast:   0.16s ease;
   --transition-smooth: 0.28s ease;
 
-  /* ── Shadows & Depth ─────────────────────────────────────────────────── */
+  /* ── Shadows & Depth — cinematic, neutral (red glow reserved) ────────── */
   --shadow-sm:       0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md:       0 8px 24px rgba(0, 0, 0, 0.55);
-  --shadow-lg:       0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-md:       0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-lg:       0 16px 64px rgba(0, 0, 0, 0.8);
   --shadow-glow:     0 4px 20px rgba(220, 38, 38, 0.18);
   --shadow-glow-lg:  0 8px 32px rgba(220, 38, 38, 0.22);
 

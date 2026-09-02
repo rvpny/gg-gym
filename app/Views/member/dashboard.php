@@ -1,3 +1,7 @@
+<?php
+/** @var string $title */
+/** @var array{name: string, phone: ?string, email: ?string, status: string, is_expired: int, streak_count: int, membership_name: ?string, membership_price: ?float, membership_duration: ?int, days_remaining: ?int, start_date: ?string, end_date: ?string, activated_at: ?string, last_workout_date: ?string} $member */
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,6 +17,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
+        :root {
+            --bs-secondary-color: #adb5bd;
+        }
+
         body {
             background: linear-gradient(135deg, #0d0e12 0%, #171a22 100%);
             min-height: 100vh;
@@ -35,19 +43,19 @@
             margin: 0;
             text-decoration: none;
         }
-        .brand-title span { color: #e63946; }
+        .brand-title span { color: #dc2626; }
 
         .member-card {
-            background-color: #14171e;
+            background-color: #1b2029;
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
         }
 
         .member-avatar {
-            background-color: rgba(230, 57, 70, 0.15);
-            color: #e63946;
-            border: 1px solid rgba(230, 57, 70, 0.4);
+            background-color: rgba(220, 38, 38, 0.15);
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.4);
             border-radius: 50%;
             width: 72px;
             height: 72px;
@@ -59,25 +67,25 @@
         }
 
         .badge-member-active {
-            background-color: rgba(46, 196, 182, 0.18);
-            color: #2ec4b6;
-            border: 1px solid rgba(46, 196, 182, 0.4);
+            background-color: rgba(34, 197, 94, 0.18);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.4);
         }
         .badge-member-inactive {
-            background-color: rgba(230, 57, 70, 0.18);
+            background-color: rgba(220, 38, 38, 0.18);
             color: #ff6b6b;
-            border: 1px solid rgba(230, 57, 70, 0.4);
+            border: 1px solid rgba(220, 38, 38, 0.4);
         }
         .badge-member-warn {
-            background-color: rgba(255, 183, 3, 0.18);
-            color: #ffb703;
-            border: 1px solid rgba(255, 183, 3, 0.4);
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.4);
         }
 
         .stat-box {
             background-color: rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 1rem;
         }
     </style>
@@ -87,12 +95,17 @@
     <nav class="member-nav">
         <div class="container d-flex justify-content-between align-items-center">
             <a href="<?= url('/') ?>" class="brand-title">GUNTUR GENI <span>GYM</span></a>
-            <form action="<?= url('/member/logout') ?>" method="POST" class="m-0">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-outline-danger btn-sm">
-                    <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
-                </button>
-            </form>
+            <div class="d-flex align-items-center gap-3">
+                <a href="<?= url('/member/dashboard') ?>" class="text-white text-decoration-none small fw-bold d-none d-sm-inline">Dashboard</a>
+                <a href="<?= url('/member/workouts') ?>" class="text-muted text-decoration-none small d-none d-sm-inline">Program</a>
+                <a href="<?= url('/member/stats') ?>" class="text-muted text-decoration-none small d-none d-sm-inline">Stats</a>
+                <form action="<?= url('/member/logout') ?>" method="POST" class="m-0">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                    </button>
+                </form>
+            </div>
         </div>
     </nav>
 
@@ -138,6 +151,23 @@
         <div class="row g-4 justify-content-center">
             <div class="col-12 col-lg-9">
 
+                <?php if (!empty($member['is_expired'])): ?>
+                    <div class="member-card p-3 mb-4" style="border-color: rgba(245, 158, 11, 0.4); background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.03));">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fa-solid fa-triangle-exclamation fa-xl" style="color: #f59e0b;"></i>
+                                <div>
+                                    <strong class="text-white">Membership Kedaluwarsa</strong>
+                                    <div class="small text-muted">Progress latihan Anda tersimpan. Perpanjang untuk melanjutkan latihan.</div>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/6285866330781?text=Halo%20Guntur%20Geni%20Gym%2C%20saya%20ingin%20memperpanjang%20membership." target="_blank" class="btn btn-sm fw-bold" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.5);">
+                                <i class="fa-brands fa-whatsapp me-1"></i> Perpanjang via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                <?php endif; ?>
+
                 <!-- Profile header card -->
                 <div class="member-card p-4 mb-4">
                     <div class="d-flex flex-column flex-sm-row align-items-center gap-3">
@@ -164,6 +194,41 @@
                                 <i class="fa-solid fa-circle-xmark me-1"></i> Akun Non-Aktif
                             </span>
                         <?php endif; ?>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <a href="<?= url('/member/workouts') ?>" class="member-card p-3 text-decoration-none d-block" style="transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='rgba(220, 38, 38, 0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                            <i class="fa-solid fa-dumbbell fa-2x mb-2" style="color: #dc2626;"></i>
+                            <h6 class="fw-bold text-white mb-1">Program Latihan</h6>
+                            <small class="text-muted">Lihat & mulai program</small>
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="<?= url('/member/stats') ?>" class="member-card p-3 text-decoration-none d-block" style="transition: border-color 0.2s ease;" onmouseover="this.style.borderColor='rgba(245,158,11,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+                            <i class="fa-solid fa-fire-flame-curved fa-2x mb-2" style="color: #f59e0b;"></i>
+                            <h6 class="fw-bold text-white mb-1">Streak & Stats</h6>
+                            <small class="text-muted">Lihat progress latihan</small>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Streak Card -->
+                <div class="member-card p-4 mb-4" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(220, 38, 38, 0.03)); border-color: rgba(220, 38, 38, 0.25);">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-fire-flame-curved fa-2x" style="color: #dc2626;"></i>
+                            <div>
+                                <div class="fw-bold text-white">Streak Saat Ini</div>
+                                <small class="text-muted">Teruskan semangat latihan Anda!</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 900; line-height: 1; color: #dc2626;"><?= (int) ($member['streak_count'] ?? 0) ?></span>
+                            <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;">Hari</div>
+                        </div>
                     </div>
                 </div>
 

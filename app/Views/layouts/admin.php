@@ -21,13 +21,26 @@
             --bg-card: #282b30;
             --bg-card-hover: #32363d;
             --border-color: rgba(255, 255, 255, 0.1);
-            --color-primary: #e63946;
+            --color-primary: #dc2626;
             --color-primary-hover: #d00000;
-            --color-gold: #ffb703;
+            --color-gold: #f59e0b;
             --text-main: #f8f9fa;
             --text-muted: #adb5bd;
+            --bs-secondary-color: #adb5bd;
             --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.25);
             --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
+
+            /* ══ Bootstrap color utilities → tactical palette ══ */
+            --bs-danger: #dc2626;
+            --bs-danger-rgb: 220, 38, 38;
+            --bs-primary: #dc2626;
+            --bs-primary-rgb: 220, 38, 38;
+            --bs-warning: #f59e0b;
+            --bs-warning-rgb: 245, 158, 11;
+            --bs-success: #22c55e;
+            --bs-success-rgb: 34, 197, 94;
+            --bs-info: #64748b;
+            --bs-info-rgb: 100, 116, 139;
         }
 
         body {
@@ -119,7 +132,7 @@
             color: #fff;
             background-color: var(--color-primary);
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
         }
 
         .sidebar-footer {
@@ -161,7 +174,7 @@
         .card-custom {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 8px;
             padding: 1.5rem;
             box-shadow: var(--shadow-card);
             transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
@@ -173,7 +186,7 @@
         }
 
         .table-responsive {
-            border-radius: 10px;
+            border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--border-color);
         }
@@ -181,6 +194,7 @@
         .table-dark-custom {
             --bs-table-bg: var(--bg-card);
             --bs-table-border-color: var(--border-color);
+            --bs-table-color: var(--text-main);
             color: var(--text-main);
             margin-bottom: 0;
         }
@@ -218,7 +232,7 @@
             font-weight: 600;
             border-radius: 8px;
             padding: 0.55rem 1.25rem;
-            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
             transition: all 0.2s ease;
         }
 
@@ -227,7 +241,7 @@
             border-color: var(--color-primary-hover);
             color: #fff;
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(230, 57, 70, 0.45);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.45);
         }
 
         .btn-group .btn {
@@ -241,29 +255,29 @@
         }
 
         .badge-active {
-            background-color: rgba(46, 196, 182, 0.18);
-            color: #2ec4b6;
-            border: 1px solid rgba(46, 196, 182, 0.4);
+            background-color: rgba(34, 197, 94, 0.18);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.4);
             padding: 0.4rem 0.65rem;
-            border-radius: 6px;
+            border-radius: 4px;
             font-weight: 600;
         }
 
         .badge-inactive {
-            background-color: rgba(230, 57, 70, 0.18);
+            background-color: rgba(220, 38, 38, 0.18);
             color: #ff6b6b;
-            border: 1px solid rgba(230, 57, 70, 0.4);
+            border: 1px solid rgba(220, 38, 38, 0.4);
             padding: 0.4rem 0.65rem;
-            border-radius: 6px;
+            border-radius: 4px;
             font-weight: 600;
         }
 
         .badge-unread {
-            background-color: rgba(255, 183, 3, 0.18);
-            color: #ffb703;
-            border: 1px solid rgba(255, 183, 3, 0.4);
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.4);
             padding: 0.4rem 0.65rem;
-            border-radius: 6px;
+            border-radius: 4px;
             font-weight: 600;
         }
 
@@ -281,7 +295,7 @@
             background-color: #1a1c20;
             border-color: var(--color-primary);
             color: #fff;
-            box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba(220, 38, 38, 0.25);
         }
 
         .form-control-custom::placeholder {

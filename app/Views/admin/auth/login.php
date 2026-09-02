@@ -15,6 +15,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
+        :root {
+            --bs-secondary-color: #adb5bd;
+        }
+
         body {
             background: linear-gradient(135deg, #0d0e12 0%, #171a22 100%);
             min-height: 100vh;
@@ -51,7 +55,7 @@
         }
 
         .brand-title span {
-            color: #e63946;
+            color: #dc2626;
         }
 
         .brand-subtitle {
@@ -69,13 +73,13 @@
 
         .form-control-dark:focus {
             background-color: #0d0e12;
-            border-color: #e63946;
+            border-color: #dc2626;
             color: #fff;
-            box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba(220, 38, 38, 0.25);
         }
 
         .btn-submit {
-            background-color: #e63946;
+            background-color: #dc2626;
             border: none;
             color: #fff;
             font-weight: 700;

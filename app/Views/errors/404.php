@@ -32,7 +32,7 @@
             font-size: 8rem;
             font-weight: 900;
             line-height: 1;
-            color: #e63946;
+            color: #dc2626;
             margin-bottom: 0.5rem;
             letter-spacing: 2px;
         }
@@ -46,7 +46,7 @@
         }
 
         .btn-home {
-            background-color: #e63946;
+            background-color: #dc2626;
             color: #fff;
             font-weight: 700;
             padding: 0.75rem 2rem;

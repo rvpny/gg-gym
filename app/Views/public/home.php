@@ -60,9 +60,9 @@
           <li class="nav-item"><a class="nav-link px-3" href="#home">Beranda</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#about">Tentang</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#programs">Program</a></li>
-          <li class="nav-item"><a class="nav-link px-3" href="#trainers">Trainer</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#gallery">Galeri</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#pricing">Membership</a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="#trainers">Trainer</a></li>
           <li class="nav-item"><a class="nav-link px-3" href="#location">Lokasi</a></li>
           <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
             <a href="<?= url('/member/login') ?>" class="btn btn-outline-light px-4 py-2 fw-bold me-lg-2 d-block">
@@ -235,68 +235,44 @@
           </div>
         </div>
 
-        <div class="row g-4">
-          <?php if (!empty($workouts)): ?>
-            <?php foreach ($workouts as $w): ?>
-              <div class="col-md-4 fade-up">
-                <div class="program-card h-100 d-flex flex-column justify-content-between">
-                  <div>
-                    <div class="program-icon-box">
-                      <i class="fa-solid fa-fire text-danger fa-xl"></i>
+        <?php if (isset($_SESSION['member_id'])): ?>
+          <div class="row g-4">
+            <?php if (!empty($workouts)): ?>
+              <?php foreach ($workouts as $w): ?>
+                <div class="col-md-4 fade-up">
+                  <a href="<?= url('/member/workouts/' . $w['id']) ?>" class="text-decoration-none" style="color: inherit;">
+                    <div class="program-card h-100 d-flex flex-column justify-content-between">
+                      <div>
+                        <div class="program-icon-box">
+                          <i class="fa-solid fa-fire text-danger fa-xl"></i>
+                        </div>
+                        <h3><?= e($w['name']) ?></h3>
+                        <p><?= e($w['description'] ?? 'Program latihan intensif untuk hasil fisik optimal.') ?></p>
+                      </div>
+                      <div class="program-meta-row mt-3">
+                        <span><?= e($w['target_muscle'] ?? 'Target Khusus') ?></span>
+                        <span class="program-level">★ <?= e($w['total_exercises'] ?? 0) ?> Gerakan</span>
+                      </div>
                     </div>
-                    <h3><?= e($w['name']) ?></h3>
-                    <p><?= e($w['description'] ?? 'Program latihan intensif untuk hasil fisik optimal.') ?></p>
-                  </div>
-                  <div class="program-meta-row mt-3">
-                    <span><?= e($w['target_muscle'] ?? 'Target Khusus') ?></span>
-                    <span class="program-level">★ <?= e($w['total_exercises'] ?? 0) ?> Gerakan</span>
-                  </div>
+                  </a>
                 </div>
+              <?php endforeach; ?>
+            <?php else: ?>
+              <div class="col-12 text-center fade-up">
+                <p class="text-muted">Belum ada program latihan tersedia.</p>
               </div>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <!-- Fallback Default Programs -->
-            <div class="col-md-4 fade-up">
-              <div class="program-card">
-                <div class="program-icon-box">
-                  <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 6.29 3.43 4.86 2 3.43 3.43 2 4.86 3.43 6.29 2 7.71 3.43 9.14 2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22 14.86 20.57 16.29 22 17.71 20.57 19.14 22 20.57 20.57 22 19.14 20.57 17.71 22 16.29 20.57z"/></svg>
-                </div>
-                <h3>Hypertrophy</h3>
-                <p>Fokus pada pembentukan massa otot secara simetris dan estetis. Menggunakan progressive overload yang terstruktur untuk hasil maksimal.</p>
-                <div class="program-meta-row">
-                  <span>3–5× / minggu</span>
-                  <span class="program-level">★ Semua Level</span>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-4 fade-up">
-              <div class="program-card">
-                <div class="program-icon-box">
-                  <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/></svg>
-                </div>
-                <h3>Fat Loss</h3>
-                <p>Pembakaran lemak intensif melalui kombinasi cardio HIIT dan latihan beban. Defisit kalori yang terencana untuk hasil yang berkelanjutan.</p>
-                <div class="program-meta-row">
-                  <span>4–6× / minggu</span>
-                  <span class="program-level">★★ Intermediate</span>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-4 fade-up">
-              <div class="program-card">
-                <div class="program-icon-box">
-                  <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20c5 0 7-3 11-3h2V8h-4z"/></svg>
-                </div>
-                <h3>Tactical Strength</h3>
-                <p>Kekuatan fungsional untuk performa fisik tingkat tinggi. Squat, deadlift, dan compound movement untuk kekuatan dunia nyata.</p>
-                <div class="program-meta-row">
-                  <span>3–4× / minggu</span>
-                  <span class="program-level">★★★ Advanced</span>
-                </div>
-              </div>
-            </div>
-          <?php endif; ?>
-        </div>
+            <?php endif; ?>
+          </div>
+        <?php else: ?>
+          <div class="text-center fade-up">
+            <p class="section-desc mx-auto mb-4">
+              Login untuk mengakses program latihan yang tersedia dan mulai perjalanan fitness Anda.
+            </p>
+            <a href="<?= url('/member/login') ?>" class="btn btn-primary px-5 py-3 fw-bold" style="text-transform: uppercase; letter-spacing: 0.08em;">
+              <i class="fa-solid fa-right-to-bracket me-2"></i> Login Member
+            </a>
+          </div>
+        <?php endif; ?>
       </div>
     </section>
 
@@ -631,7 +607,7 @@
                   </div>
                   <div class="col-12 col-md-6">
                     <label class="form-label text-muted small fw-bold">WHATSAPP / NO. HP</label>
-                    <input type="tel" name="phone" class="form-control bg-dark border-secondary text-white" placeholder="085866330781">
+                    <input type="tel" name="phone" class="form-control bg-dark border-secondary text-white" placeholder="0812345678">
                   </div>
                   <div class="col-12">
                     <label class="form-label text-muted small fw-bold">EMAIL</label>
